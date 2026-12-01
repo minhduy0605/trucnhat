@@ -78,6 +78,12 @@
       "studentName": "Trương Gia Nghi",
       "date": "2026-12-01",
       "type": "Trễ"
+    },
+    {
+      "id": 1796141932333.697,
+      "studentName": "Võ Minh Trí",
+      "date": "2026-12-01",
+      "type": "Giày sai qui định"
     }
   ],
   "manualInsertions": [
@@ -613,6 +619,7 @@
     }
   ],
   "priorityQueue": [
+    "Võ Minh Trí",
     "Trương Gia Nghi",
     "Nguyễn Khắc Hoàng Minh",
     "Nguyễn Khắc Hoàng Minh",
