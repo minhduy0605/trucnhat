@@ -2,11 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Trực Nhật & Vi Phạm - 12A1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='22'%3E12A1%3C/text%3E%3C/svg%3E" />
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f0f7ff">
+  <meta id="metaThemeColor" name="theme-color" content="#f0f7ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script>
     (function () {
       try {
@@ -37,10 +39,10 @@
     :root {
       --bg: #f0f7ff;
       --surface: #ffffff;
-      --surface-2: #f6fafe;
-      --text: #0f2942;
-      --muted: #526b82;
-      --border: #cfe1f5;
+      --surface-2: #f5f9fe;
+      --text: #0c2238;
+      --muted: #546d85;
+      --border: #d2e3f4;
       --primary: #0284c7;
       --primary-hover: #0369a1;
       --primary-soft: #e0f2fe;
@@ -52,15 +54,18 @@
       --danger-soft: #fee2e2;
       --warn: #b45309;
       --warn-soft: #fef3c7;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+      --ring: rgba(2, 132, 199, 0.22);
     }
 
     html.dark {
-      --bg: #081422;
-      --surface: #0e2034;
-      --surface-2: #132942;
-      --text: #e6f2ff;
-      --muted: #8fb0cf;
-      --border: #1e3b5c;
+      --bg: #07111e;
+      --surface: #0e1d30;
+      --surface-2: #14273f;
+      --text: #ebf4ff;
+      --muted: #8eaec9;
+      --border: #1e3856;
       --primary: #38bdf8;
       --primary-hover: #0ea5e9;
       --primary-soft: rgba(56, 189, 248, 0.16);
@@ -72,17 +77,20 @@
       --danger-soft: rgba(248, 113, 113, 0.16);
       --warn: #fbbf24;
       --warn-soft: rgba(251, 191, 36, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --ring: rgba(56, 189, 248, 0.25);
     }
 
-    /* Các cặp màu phối theo bảng màu */
+    /* Các cặp màu phối */
     body[data-palette="azure-ice"] {
       --primary: #0284c7; --primary-hover: #0369a1; --primary-soft: #e0f2fe;
-      --accent: #0284c7; --accent-soft: #e0f2fe;
+      --accent: #0ea5e9; --accent-soft: #e0f2fe;
       --today-bg: #e0f2fe; --today-border: #0284c7;
     }
     html.dark body[data-palette="azure-ice"] {
       --primary: #38bdf8; --primary-hover: #0ea5e9; --primary-soft: rgba(56,189,248,.16);
-      --accent: #38bdf8; --accent-soft: rgba(56,189,248,.16);
+      --accent: #22d3ee; --accent-soft: rgba(34,211,238,.16);
       --today-bg: rgba(56,189,248,.16); --today-border: #38bdf8;
     }
 
@@ -90,7 +98,7 @@
       --bg: #f1f7f6; --surface: #ffffff; --surface-2: #f6fbfa;
       --text: #0d332d; --muted: #4b6e68; --border: #cbe0dc;
       --primary: #14532d; --primary-hover: #166534; --primary-soft: #dcfce7;
-      --accent: #5b9bd5; --accent-soft: #e0f2fe;
+      --accent: #3b82f6; --accent-soft: #e0f2fe;
       --today-bg: #e6f4f1; --today-border: #2b7a78;
     }
     html.dark body[data-palette="pine-carolina"] {
@@ -105,7 +113,7 @@
       --bg: #f3f6f4; --surface: #ffffff; --surface-2: #f7faf8;
       --text: #1e293b; --muted: #556575; --border: #d2ddd7;
       --primary: #475569; --primary-hover: #334155; --primary-soft: #e2e8f0;
-      --accent: #689f7c; --accent-soft: #dcfce7;
+      --accent: #529970; --accent-soft: #dcfce7;
       --today-bg: #e8f5ee; --today-border: #529970;
     }
     html.dark body[data-palette="slate-mint"] {
@@ -146,8 +154,6 @@
       --today-bg: rgba(96,165,250,.15); --today-border: #60a5fa;
     }
 
-
-    /* Bảng màu phối theo "Bảng phối màu outfit": mỗi cặp chỉ cần --p (màu chính) + --a (màu phối) */
     body[data-mix] {
       --bg: color-mix(in srgb, var(--p) 6%, #ffffff);
       --surface: #ffffff;
@@ -181,200 +187,378 @@
     body[data-mix] .logo,
     body[data-mix] .leaf small { background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 60%, var(--accent))); }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; }
     body {
       background: transparent; color: var(--text);
       font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
     }
-    /* Tuyệt đối không dùng sọc biên trái */
     body::before, body::after { content: none !important; display: none !important; }
-    .bg-orbs {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(640px 420px at 12% -6%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 70%),
-        radial-gradient(560px 400px at 96% 4%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
-        radial-gradient(700px 500px at 50% 110%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%);
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9px; }
 
-    .app-container { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+    /* Nền chiều sâu + lưới chấm siêu mịn */
+    .bg-orbs {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(680px 440px at 10% -8%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 68%),
+        radial-gradient(580px 420px at 94% 4%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 68%),
+        radial-gradient(720px 520px at 50% 108%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 72%);
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(color-mix(in srgb, var(--text) 10%, transparent) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 40%, transparent 100%);
+    }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: none; } }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 35%, transparent); border-radius: 9px; }
+
+    .app-container { width: 100%; max-width: 72rem; margin: 0 auto; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
     .muted { color: var(--muted); }
 
     /* ===== NAV ===== */
     .nav {
       position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--surface) 72%, transparent);
-      backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5);
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      padding-top: env(safe-area-inset-top);
+      background: color-mix(in srgb, var(--surface) 74%, transparent);
+      backdrop-filter: blur(20px) saturate(1.7); -webkit-backdrop-filter: blur(20px) saturate(1.7);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
     }
-    .nav-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding-top: .65rem; padding-bottom: .65rem; }
+    .nav-in { position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding-top: .65rem; padding-bottom: .65rem; }
     .brand { display: flex; align-items: center; gap: .65rem; }
     .logo {
-      width: 2.5rem; height: 2.5rem; border-radius: .85rem; display: grid; place-items: center;
-      font-weight: 800; font-size: .78rem; color: #fff;
+      width: 2.45rem; height: 2.45rem; border-radius: .85rem; display: grid; place-items: center;
+      font-weight: 800; font-size: .78rem; color: #fff; letter-spacing: -.02em;
       background: linear-gradient(135deg, var(--primary), var(--accent));
-      box-shadow: 0 8px 18px -8px var(--primary);
+      box-shadow: 0 10px 22px -10px var(--primary), inset 0 1px 0 rgba(255,255,255,.35);
     }
     html.dark .logo { color: #061322; }
-    .brand-t b { display: block; font-size: .92rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
-    .brand-t span { font-size: .7rem; color: var(--muted); }
-    .tabs { display: flex; gap: .2rem; padding: .25rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); }
+    .brand-t b { display: block; font-size: .92rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+    .brand-t span { font-size: .7rem; color: var(--muted); font-weight: 500; }
+
+    .tabs {
+      display: flex; gap: .22rem; padding: .24rem; border-radius: 999px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.04);
+    }
     .tab-btn {
-      display: inline-flex; align-items: center; gap: .45rem; padding: .45rem 1rem; border-radius: 999px;
-      font-size: .82rem; font-weight: 600; color: var(--muted); background: transparent; border: 0;
-      white-space: nowrap; cursor: pointer; transition: all .18s ease;
+      display: inline-flex; align-items: center; gap: .45rem; padding: .46rem 1.05rem; border-radius: 999px;
+      font-size: .82rem; font-weight: 700; color: var(--muted); background: transparent; border: 0;
+      white-space: nowrap; cursor: pointer; touch-action: manipulation;
+      transition: all .22s cubic-bezier(.22,1,.36,1);
     }
     .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 6px 16px -6px var(--primary); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, var(--accent)));
+      color: #fff; box-shadow: 0 8px 18px -8px var(--primary), inset 0 1px 0 rgba(255,255,255,.25);
+    }
     html.dark .tab-btn.active { color: #061322; }
     .nav-actions { display: flex; gap: .4rem; }
     .icon-btn {
-      width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: .8rem;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; transition: all .15s;
+      width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: .82rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; touch-action: manipulation; transition: all .18s cubic-bezier(.22,1,.36,1);
     }
-    .icon-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .icon-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .icon-btn:active { transform: scale(.94); }
     @media (min-width: 768px) { .tabs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); } }
-    @media (max-width: 767px) { .tabs { order: 3; width: 100%; } .tab-btn { flex: 1; justify-content: center; } }
+    @media (max-width: 767px) { .tabs { order: 3; width: 100%; } .tab-btn { flex: 1; justify-content: center; padding: .52rem .8rem; } }
 
     /* ===== HERO ===== */
-    .hero { text-align: center; padding: 2.6rem 0 1.4rem; animation: rise .5s ease-out; }
+    .hero { text-align: center; padding: 2rem 0 1.25rem; animation: rise .45s ease-out; }
     .badge {
-      display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .95rem; border-radius: 999px;
-      border: 1px solid var(--border); font-size: .74rem; color: var(--muted);
-      background: color-mix(in srgb, var(--surface) 70%, transparent); backdrop-filter: blur(8px);
+      display: inline-flex; align-items: center; gap: .5rem; padding: .38rem .95rem; border-radius: 999px;
+      border: 1px solid var(--border); font-size: .73rem; font-weight: 600; color: var(--muted);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px -10px var(--primary);
     }
-    .badge i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .badge i { width: .46rem; height: .46rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
     .hero h1 {
-      margin: 1.15rem auto .8rem; max-width: 40rem; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08;
-      font-weight: 700; letter-spacing: -.045em;
-      background: linear-gradient(120deg, var(--text) 30%, var(--primary) 100%);
+      margin: 1rem auto .65rem; max-width: 42rem; font-size: clamp(1.85rem, 5.5vw, 3.25rem); line-height: 1.08;
+      font-weight: 800; letter-spacing: -.045em;
+      background: linear-gradient(125deg, var(--text) 25%, var(--primary) 85%, var(--accent) 100%);
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { margin: 0 auto 1.6rem; max-width: 34rem; font-size: .92rem; color: var(--muted); }
+    .hero p { margin: 0 auto 1.4rem; max-width: 34rem; font-size: .88rem; line-height: 1.55; color: var(--muted); }
 
     .glass {
-      background: color-mix(in srgb, var(--surface) 80%, transparent);
-      border: 1px solid var(--border); border-radius: 1.3rem;
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--primary) 60%, transparent);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+      border-radius: 1.4rem;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 26px 60px -36px color-mix(in srgb, var(--primary) 55%, transparent),
+        0 2px 10px -4px rgba(0,0,0,.05),
+        inset 0 1px 0 color-mix(in srgb, #ffffff 60%, transparent);
     }
-    .today-card { max-width: 56rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; text-align: left; }
-    @media (min-width: 900px) { .today-card { grid-template-columns: auto 1fr auto auto; align-items: center; padding: 1.1rem 1.3rem; } }
-    .leaf { min-width: 6.4rem; text-align: center; border-radius: 1rem; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
-    .leaf small { display: block; padding: .22rem 0; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent)); }
+    html.dark .glass {
+      box-shadow:
+        0 26px 60px -30px rgba(0,0,0,.65),
+        inset 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .today-card { max-width: 60rem; margin: 0 auto; padding: 1.05rem; display: grid; gap: .95rem; text-align: left; }
+    @media (min-width: 920px) { .today-card { grid-template-columns: auto 1fr auto auto; align-items: center; padding: 1.15rem 1.35rem; gap: 1.15rem; } }
+
+    .leaf {
+      min-width: 6.4rem; text-align: center; border-radius: 1.05rem; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 10px 24px -18px var(--primary);
+    }
+    .leaf small {
+      display: block; padding: .26rem .5rem; font-size: .68rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .05em; color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
     html.dark .leaf small { color: #061322; }
-    .leaf b { display: block; padding: .55rem .5rem; font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
-    .eyebrow { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: .45rem; }
-    .duty-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .85rem .3rem .3rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: .85rem; font-weight: 600; }
-    .base-box { display: grid; gap: .7rem; padding: .8rem .9rem; border-radius: 1rem; background: var(--surface-2); border: 1px solid var(--border); min-width: 15.5rem; max-width: 20rem; }
+    .leaf b { display: block; padding: .5rem .5rem .1rem; font-size: 1.45rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .leaf span { display: block; padding: .15rem .5rem .5rem; font-size: .7rem; font-weight: 600; color: var(--muted); }
+
+    .eyebrow { font-size: .67rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .45rem; }
+    .duty-chip {
+      display: inline-flex; align-items: center; gap: .48rem; padding: .34rem .85rem .34rem .34rem;
+      border-radius: 999px; border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+      background: var(--surface); font-size: .86rem; font-weight: 700;
+      box-shadow: 0 6px 14px -12px var(--primary);
+    }
+    .base-box {
+      display: grid; gap: .65rem; padding: .8rem .9rem; border-radius: 1.05rem;
+      background: var(--surface-2); border: 1px solid var(--border); min-width: 15.5rem;
+    }
     .base-group .eyebrow { display: flex; align-items: center; gap: .4rem; margin-bottom: .35rem; }
-    .base-group .eyebrow::before { content: ""; width: .5rem; height: .5rem; border-radius: 999px; background: var(--primary); flex-shrink: 0; }
+    .base-group .eyebrow::before { content: ""; width: .48rem; height: .48rem; border-radius: 999px; background: var(--primary); flex-shrink: 0; }
     .base-group.next .eyebrow::before { background: var(--accent); }
-    .base-line { display: flex; align-items: center; gap: .55rem; padding: .3rem .55rem .3rem .35rem; border-radius: .8rem; background: var(--surface); border: 1px solid var(--border); }
+    .base-line {
+      display: flex; align-items: center; gap: .5rem; padding: .32rem .55rem .32rem .34rem;
+      border-radius: .78rem; background: var(--surface); border: 1px solid var(--border);
+    }
     .base-line + .base-line { margin-top: .3rem; }
-    .base-group.now .base-line { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: 0 6px 14px -12px var(--primary); }
-    .base-line .nm { font-size: .86rem; font-weight: 700; line-height: 1.25; min-width: 0; }
-    .stt-tag.lg { min-width: 2.6rem; height: 1.8rem; padding: 0 .5rem; border-radius: .6rem; font-size: .88rem; letter-spacing: -.01em; }
-    .shift-link-note { margin: -.25rem 0 .15rem .2rem; font-size: .7rem; font-weight: 600; color: var(--muted); }
-    .palette-grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
-    .palette-btn { justify-content: flex-start; gap: .55rem; padding: .5rem .65rem; font-size: .78rem; line-height: 1.2; white-space: normal; text-align: left; }
-    .palette-btn .palette-name { flex: 1; min-width: 0; }
+    .base-group.now .base-line { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .base-line .nm { font-size: .84rem; font-weight: 700; line-height: 1.25; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stt-tag.lg { min-width: 2.4rem; height: 1.68rem; padding: 0 .45rem; border-radius: .55rem; font-size: .8rem; letter-spacing: -.01em; }
+    .shift-link-note {
+      display: inline-flex; align-items: center; gap: .3rem;
+      margin: -.1rem 0 .25rem; padding: .15rem .5rem; border-radius: .5rem;
+      font-size: .68rem; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .stats { display: flex; gap: .6rem; }
-    .stat { flex: 1; min-width: 6rem; padding: .7rem .9rem; border-radius: 1rem; background: var(--surface-2); border: 1px solid var(--border); }
-    .stat b { display: block; font-size: 1.6rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
-    .stat span { font-size: .7rem; color: var(--muted); }
+    .stat {
+      flex: 1; min-width: 6.2rem; padding: .75rem .9rem; border-radius: 1.05rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      cursor: pointer; touch-action: manipulation; transition: all .18s ease; text-align: left;
+    }
+    .stat:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 12px 24px -18px var(--primary); }
+    .stat b { display: block; font-size: 1.65rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+    .stat span { display: block; margin-top: .18rem; font-size: .7rem; font-weight: 600; color: var(--muted); }
     .stat.danger b { color: var(--danger); }
+    .stat.danger:hover { border-color: var(--danger); }
 
     /* ===== BUTTON / CARD ===== */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.2rem; box-shadow: 0 10px 30px -22px color-mix(in srgb, var(--primary) 60%, transparent); }
-    .card-soft { background: var(--surface-2); border: 1px solid var(--border); border-radius: .9rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .5rem .9rem; border-radius: .75rem;
-      font-size: .82rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      white-space: nowrap; cursor: pointer; transition: all .15s ease;
+    .card {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border: 1px solid var(--border); border-radius: 1.3rem;
+      box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--primary) 55%, transparent), 0 1px 3px rgba(0,0,0,.03);
     }
-    .btn:hover { background: var(--primary-soft); border-color: var(--primary); }
-    .btn:active { transform: scale(.97); }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, var(--accent))); border-color: transparent; color: #fff; box-shadow: 0 8px 18px -10px var(--primary); }
+    .card-soft { background: var(--surface-2); border: 1px solid var(--border); border-radius: .9rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      padding: .54rem .95rem; border-radius: .82rem; font-size: .82rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      white-space: nowrap; cursor: pointer; touch-action: manipulation;
+      transition: all .18s cubic-bezier(.22,1,.36,1);
+    }
+    .btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .btn:active { transform: scale(.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 68%, var(--accent)));
+      border-color: transparent; color: #fff;
+      box-shadow: 0 10px 22px -10px var(--primary), inset 0 1px 0 rgba(255,255,255,.25);
+    }
     html.dark .btn-primary { color: #061322; }
-    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, var(--accent))); border-color: transparent; }
-    .btn-accent { background: var(--accent-soft); border-color: transparent; color: var(--text); }
-    .btn-sm { padding: .3rem .65rem; font-size: .76rem; border-radius: .6rem; }
-    .mini { min-width: 2rem; height: 1.8rem; border-radius: .55rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: .76rem; font-weight: 700; cursor: pointer; transition: all .12s; }
+    .btn-primary:hover { filter: brightness(1.06); color: #fff; border-color: transparent; }
+    html.dark .btn-primary:hover { color: #061322; }
+    .btn-accent { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text); }
+    .btn-accent:hover { border-color: var(--accent); color: var(--text); }
+    .btn-sm { padding: .38rem .72rem; font-size: .77rem; border-radius: .68rem; }
+    .btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: var(--danger-soft); }
+    .btn-danger:hover { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+    .mini {
+      min-width: 2.2rem; height: 1.95rem; border-radius: .62rem; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: .78rem; font-weight: 800;
+      cursor: pointer; touch-action: manipulation; transition: all .14s;
+    }
     .mini:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .mini:active { transform: scale(.92); }
     .mini.m:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
-    .toolbar { padding: .8rem; display: grid; gap: .7rem; }
-    .toolbar .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
-    .toolbar .row + .row { padding-top: .7rem; border-top: 1px dashed var(--border); }
-    .sec-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; }
+
+    .toolbar { padding: .85rem; display: grid; gap: .75rem; }
+    .toolbar .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; }
+    .toolbar .row + .row { padding-top: .75rem; border-top: 1px dashed var(--border); }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: .42rem;
+      padding: .28rem .68rem; border-radius: 999px; font-size: .72rem; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .sync-dot { width: .45rem; height: .45rem; border-radius: 999px; background: var(--warn); flex-shrink: 0; }
+    .sync-pill.ok .sync-dot { background: var(--ok); }
+    .sync-pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); background: var(--ok-soft); }
+
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    .sec-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -.035em; }
     .reveal { animation: rise .45s ease-out both; }
 
-    input, select, textarea { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .7rem; }
-    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .7; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-    input[type=checkbox] { accent-color: var(--primary); }
+    input, select, textarea {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .78rem;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .72; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+    input[type=checkbox] { width: 1.05rem; height: 1.05rem; accent-color: var(--primary); }
+    /* Chống tự phóng to trên iOS Safari */
+    @media (max-width: 767px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
 
     /* ===== TUẦN TRỰC ===== */
-    .shift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
-    .shift-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: .8rem; min-width: 0; transition: transform .15s, box-shadow .15s; }
-    .shift-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -20px var(--primary); }
-    .shift-card.is-today { background: linear-gradient(160deg, var(--today-bg), var(--surface-2)); border-color: var(--today-border); box-shadow: 0 0 0 1px var(--today-border), 0 14px 32px -18px var(--today-border); }
-    .shift-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: nowrap; margin-bottom: .6rem; }
+    .week-card { position: relative; overflow: hidden; }
+    .week-card.is-current { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 18px 40px -28px var(--primary); }
+    .shift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: .8rem; }
+    .shift-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 1.05rem;
+      padding: .85rem; min-width: 0; transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s, border-color .18s;
+    }
+    .shift-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); box-shadow: 0 14px 28px -22px var(--primary); }
+    .shift-card.is-today {
+      background: linear-gradient(155deg, var(--today-bg), var(--surface-2));
+      border-color: var(--today-border);
+      box-shadow: 0 0 0 1px var(--today-border), 0 16px 34px -20px var(--today-border);
+    }
+    .shift-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: nowrap; margin-bottom: .55rem; }
     .shift-meta { display: inline-flex; align-items: center; gap: .4rem; flex-wrap: nowrap; min-width: 0; }
-    .shift-date-badge { display: inline-flex; padding: .2rem .6rem; border-radius: .55rem; font-size: .74rem; font-weight: 700; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
-    .today-pill { display: inline-flex; padding: .12rem .55rem; border-radius: 999px; font-size: .66rem; font-weight: 700; background: var(--primary); color: #fff; white-space: nowrap; flex-shrink: 0; }
+    .shift-date-badge { display: inline-flex; padding: .22rem .62rem; border-radius: .6rem; font-size: .74rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+    .today-pill { display: inline-flex; padding: .15rem .56rem; border-radius: 999px; font-size: .66rem; font-weight: 800; background: var(--primary); color: #fff; white-space: nowrap; flex-shrink: 0; }
     html.dark .today-pill { color: #061322; }
-    .edit-link { display: inline-flex; align-items: center; gap: .25rem; font-size: .74rem; font-weight: 600; color: var(--muted); background: transparent; border: 0; padding: .15rem .4rem; border-radius: .45rem; cursor: pointer; flex-shrink: 0; }
+    .edit-link {
+      display: inline-flex; align-items: center; gap: .25rem; font-size: .74rem; font-weight: 700;
+      color: var(--muted); background: transparent; border: 0; padding: .22rem .45rem;
+      border-radius: .5rem; cursor: pointer; touch-action: manipulation; flex-shrink: 0; transition: all .15s;
+    }
     .edit-link:hover { color: var(--primary); background: var(--primary-soft); }
-    .person-row { display: flex; align-items: center; gap: .5rem; padding: .4rem .5rem; border-radius: .75rem; background: var(--surface); border: 1px solid var(--border); margin-top: .45rem; min-width: 0; }
-    .stt-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.5rem; padding: 0 .4rem; border-radius: .5rem; font-size: .72rem; font-weight: 800; flex-shrink: 0; }
+    .person-row {
+      display: flex; align-items: center; gap: .5rem; padding: .44rem .52rem; border-radius: .8rem;
+      background: var(--surface); border: 1px solid var(--border); margin-top: .45rem; min-width: 0;
+      transition: border-color .15s;
+    }
+    .person-row:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+    .stt-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 2.05rem; height: 1.55rem; padding: 0 .4rem; border-radius: .52rem; font-size: .72rem; font-weight: 800; flex-shrink: 0; }
     .stt-tag.male { background: rgba(2,132,199,.14); color: #0369a1; }
     html.dark .stt-tag.male { background: rgba(56,189,248,.18); color: #7dd3fc; }
     .stt-tag.female { background: rgba(219,39,119,.14); color: #be185d; }
     html.dark .stt-tag.female { background: rgba(244,114,182,.18); color: #f9a8d4; }
-    .person-name { font-size: .85rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
-    .remove-btn { background: transparent; border: 0; color: var(--muted); font-size: 1rem; line-height: 1; padding: .15rem .35rem; border-radius: .45rem; cursor: pointer; flex-shrink: 0; }
+    .person-name { font-size: .85rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    .remove-btn {
+      background: transparent; border: 0; color: var(--muted); font-size: 1.05rem; line-height: 1;
+      padding: .2rem .38rem; border-radius: .5rem; cursor: pointer; touch-action: manipulation; flex-shrink: 0; transition: all .14s;
+    }
     .remove-btn:hover { color: var(--danger); background: var(--danger-soft); }
-    .live-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .65rem; border-radius: 999px; font-size: .72rem; font-weight: 700; background: var(--accent-soft); color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); white-space: nowrap; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: .42rem; padding: .18rem .68rem; border-radius: 999px;
+      font-size: .72rem; font-weight: 800; background: var(--accent-soft); color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); white-space: nowrap;
+    }
     .live-dot { width: .45rem; height: .45rem; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 1.8s infinite; }
     @keyframes pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
     /* ===== VI PHẠM ===== */
-    .pill { display: inline-block; padding: .1rem .65rem; border-radius: 999px; font-size: .74rem; font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; padding: .14rem .62rem; border-radius: 999px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
     .pill-ok { background: var(--primary-soft); color: var(--primary); }
     .pill-warn { background: var(--warn-soft); color: var(--warn); }
     .pill-bad { background: var(--danger-soft); color: var(--danger); }
-    .warn-banner { background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent); border-radius: 1.2rem; padding: 1rem; }
-    .warn-grid { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: .75rem; }
-    .warn-card { background: var(--surface); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); border-radius: .9rem; padding: .7rem .85rem; }
-    .warn-card .top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-weight: 700; font-size: .9rem; }
-    .warn-card .cat { font-size: .74rem; color: var(--muted); margin-top: .15rem; }
-    .vgrid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); }
-    .vcard { background: var(--surface); border: 1px solid var(--border); border-radius: 1.1rem; padding: 1rem; animation: rise .4s ease-out both; }
-    .vcard-warn { border-color: color-mix(in srgb, var(--danger) 60%, transparent); box-shadow: 0 16px 36px -22px var(--danger); }
-    .vhead { display: flex; align-items: center; gap: .7rem; }
-    .vname { font-weight: 700; letter-spacing: -.01em; }
-    .vsub { font-size: .72rem; color: var(--muted); }
-    .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin: .85rem 0 .6rem; }
-    .meter-top { display: flex; justify-content: space-between; font-size: .68rem; color: var(--muted); margin-bottom: .25rem; }
-    .meter-top b { color: var(--text); }
-    .bar { height: .4rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
-    .bar i { display: block; height: 100%; border-radius: 999px; background: var(--primary); transition: width .4s ease; }
-    .bar i.a { background: var(--warn); } .bar i.r { background: var(--danger); }
-    .verr { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .45rem 0; font-size: .82rem; border-top: 1px dashed var(--border); }
-    .verr .tag { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.2rem; padding: 0 .3rem; margin-right: .4rem; border-radius: .35rem; font-size: .62rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); }
+    .warn-banner {
+      background: linear-gradient(135deg, var(--danger-soft), color-mix(in srgb, var(--danger-soft) 55%, var(--surface)));
+      border: 1px solid color-mix(in srgb, var(--danger) 48%, transparent);
+      border-radius: 1.25rem; padding: 1.05rem;
+    }
+    .warn-grid { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); margin-top: .75rem; }
+    .warn-card { background: var(--surface); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); border-radius: .95rem; padding: .72rem .88rem; }
+    .warn-card .top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-weight: 800; font-size: .88rem; }
+    .warn-card .cat { font-size: .73rem; font-weight: 600; color: var(--muted); margin-top: .18rem; }
 
-    /* ===== MODAL ===== */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(6,18,34,.55); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .vgrid { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); }
+    .vcard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 1.2rem;
+      padding: 1.05rem; animation: rise .35s ease-out both;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .vcard:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -24px var(--primary); }
+    .vcard-warn { border-color: color-mix(in srgb, var(--danger) 58%, transparent); box-shadow: 0 16px 36px -24px var(--danger); }
+    .vhead { display: flex; align-items: center; gap: .7rem; }
+    .vname { font-weight: 800; letter-spacing: -.015em; font-size: .95rem; }
+    .vsub { font-size: .72rem; font-weight: 600; color: var(--muted); }
+    .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin: .85rem 0 .65rem; }
+    .meter-top { display: flex; justify-content: space-between; font-size: .68rem; font-weight: 600; color: var(--muted); margin-bottom: .28rem; }
+    .meter-top b { color: var(--text); font-weight: 800; }
+    .bar { height: .44rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 999px; background: var(--primary); transition: width .38s cubic-bezier(.22,1,.36,1); }
+    .bar i.a { background: var(--warn); } .bar i.r { background: var(--danger); }
+    .verr { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .5rem 0; font-size: .82rem; border-top: 1px dashed var(--border); }
+    .verr .tag { display: inline-grid; place-items: center; min-width: 1.55rem; height: 1.25rem; padding: 0 .32rem; margin-right: .4rem; border-radius: .38rem; font-size: .63rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); }
+
+    /* ===== MODAL & TOAST ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(6,16,30,.58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    }
     .modal-backdrop.hidden { display: none; }
-    .modal-box { width: 100%; max-width: 30rem; background: var(--surface); border: 1px solid var(--border); border-radius: 1.3rem; padding: 1.25rem; box-shadow: 0 30px 70px -20px rgba(0,0,0,.5); max-height: 90vh; overflow-y: auto; animation: rise .25s ease-out; }
-    .palette-swatch { display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 999px; overflow: hidden; border: 1px solid rgba(0,0,0,.12); flex-shrink: 0; }
+    .modal-box {
+      width: 100%; max-width: 31rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1.4rem; padding: 1.3rem;
+      box-shadow: 0 32px 72px -20px rgba(0,0,0,.55);
+      max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      animation: popIn .22s cubic-bezier(.22,1,.36,1);
+    }
+    .palette-grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
+    .palette-btn { justify-content: flex-start; gap: .55rem; padding: .5rem .65rem; font-size: .78rem; line-height: 1.2; white-space: normal; text-align: left; }
+    .palette-btn .palette-name { flex: 1; min-width: 0; }
+    .palette-swatch { display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 999px; overflow: hidden; border: 1px solid rgba(0,0,0,.14); flex-shrink: 0; }
     .palette-swatch span { flex: 1; height: 100%; }
+
+    .preview-frame {
+      border-radius: 1rem; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface-2); padding: .5rem; text-align: center;
+    }
+    .preview-frame img {
+      display: block; width: 100%; height: auto; max-height: 54dvh; object-fit: contain;
+      border-radius: .65rem; margin: 0 auto; -webkit-touch-callout: default; user-select: auto;
+    }
+
+    .toast-wrap {
+      position: fixed; left: 50%; bottom: max(1.1rem, env(safe-area-inset-bottom));
+      transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column;
+      align-items: center; gap: .5rem; pointer-events: none; width: min(92vw, 24rem);
+    }
+    .toast {
+      pointer-events: auto; display: inline-flex; align-items: center; gap: .55rem;
+      padding: .68rem 1rem; border-radius: 999px; font-size: .8rem; font-weight: 700;
+      background: color-mix(in srgb, var(--text) 92%, transparent); color: var(--surface);
+      box-shadow: 0 18px 36px -14px rgba(0,0,0,.45);
+      animation: popIn .22s ease-out;
+    }
+    .toast.err { background: var(--danger); color: #fff; }
+    .toast.ok { background: var(--ok); color: #fff; }
 
     /* Chế độ Điện thoại */
     body.layout-mobile .app-container { max-width: 460px; }
@@ -382,13 +566,15 @@
     body.layout-mobile .meters { grid-template-columns: 1fr; }
     body.layout-mobile .tabs { position: static; transform: none; order: 3; width: 100%; }
     body.layout-mobile .tab-btn { flex: 1; justify-content: center; }
+    body.layout-mobile .today-card { grid-template-columns: 1fr; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body data-palette="azure-ice" class="min-h-screen flex flex-col">
   <div class="bg-orbs" aria-hidden="true"></div>
-<svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
-    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
     <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
     <symbol id="i-user-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></symbol>
@@ -403,18 +589,32 @@
     <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
     <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
   </svg>
 
   <header class="nav">
     <div class="app-container nav-in">
-      <div class="brand"><div class="logo">12A1</div><div class="brand-t"><b>Trực nhật &amp; vi phạm</b><span>THPT Nguyễn Khuyến</span></div></div>
+      <div class="brand">
+        <div class="logo">12A1</div>
+        <div class="brand-t"><b>Trực nhật &amp; vi phạm</b><span>THPT Nguyễn Khuyến</span></div>
+      </div>
       <div class="tabs">
-        <button id="tabDuty" type="button" onclick="switchTab('duty')" class="tab-btn active"><svg class="w-4 h-4"><use href="#i-list"/></svg><span>Trực nhật</span></button>
-        <button id="tabViolation" type="button" onclick="switchTab('violation')" class="tab-btn"><svg class="w-4 h-4"><use href="#i-alert"/></svg><span>Vi phạm</span></button>
+        <button id="tabDuty" type="button" onclick="switchTab('duty')" class="tab-btn active">
+          <svg class="w-4 h-4"><use href="#i-list"/></svg><span>Trực nhật</span>
+        </button>
+        <button id="tabViolation" type="button" onclick="switchTab('violation')" class="tab-btn">
+          <svg class="w-4 h-4"><use href="#i-alert"/></svg><span>Vi phạm</span>
+        </button>
       </div>
       <div class="nav-actions">
-        <button type="button" class="icon-btn" onclick="openDisplayModal()" title="Layout &amp; bảng màu"><svg class="w-4 h-4"><use href="#i-layout"/></svg></button>
-        <button type="button" class="icon-btn" onclick="toggleTheme()" title="Sáng / Tối"><svg class="w-4 h-4"><use href="#i-moon"/></svg></button>
+        <button type="button" class="icon-btn" onclick="openDisplayModal()" title="Layout &amp; bảng màu" aria-label="Layout & bảng màu">
+          <svg class="w-4 h-4"><use href="#i-layout"/></svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="toggleTheme()" title="Sáng / Tối" aria-label="Đổi sáng tối">
+          <svg class="w-4 h-4"><use id="themeIconUse" href="#i-moon"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -423,17 +623,35 @@
     <section class="hero">
       <div class="badge"><i></i><span>Năm học 2026 – 2027 · Lớp 12A1</span></div>
       <h1>Trực nhật gọn gàng,<br>nề nếp rõ ràng</h1>
-      <p>Lịch trực xoay vòng theo STT. Vi phạm cùng 1 mục lớn từ 3 lần sẽ được cảnh báo ngay.</p>
+      <p>Lịch trực xoay vòng liên tục theo STT. Vi phạm cùng 1 mục lớn từ 3 lần sẽ cảnh báo ngay.</p>
+
       <div class="glass today-card">
-        <div class="leaf"><small id="todayWeekday"></small><b id="todayLabel"></b></div>
-        <div><div class="eyebrow">Hôm nay trực</div><div id="todayDuty" class="flex flex-wrap gap-2"></div></div>
+        <div class="leaf">
+          <small id="todayWeekday"></small>
+          <b id="todayDayNum"></b>
+          <span id="todayMonthYear"></span>
+        </div>
+        <div>
+          <div class="eyebrow">Hôm nay trực</div>
+          <div id="todayDuty" class="flex flex-wrap gap-2"></div>
+        </div>
         <div class="base-box">
-          <div class="base-group now"><div class="eyebrow">STT chuẩn</div><div id="baseSttNow"></div></div>
-          <div class="base-group next"><div class="eyebrow">STT tiếp theo</div><div id="baseSttNext"></div></div>
+          <div class="base-group now">
+            <div class="eyebrow">STT chuẩn</div>
+            <div id="baseSttNow"></div>
+          </div>
+          <div class="base-group next">
+            <div class="eyebrow">STT tiếp theo</div>
+            <div id="baseSttNext"></div>
+          </div>
         </div>
         <div class="stats">
-          <div class="stat"><b id="statViol">0</b><span>Lỗi đã ghi</span></div>
-          <div class="stat danger"><b id="statWarn">0</b><span>Cảnh báo</span></div>
+          <button type="button" class="stat" onclick="switchTab('violation')">
+            <b id="statViol">0</b><span>Lỗi đã ghi</span>
+          </button>
+          <button type="button" class="stat danger" onclick="switchTab('violation')">
+            <b id="statWarn">0</b><span>Cảnh báo</span>
+          </button>
         </div>
       </div>
     </section>
@@ -441,53 +659,123 @@
     <section class="card toolbar reveal">
       <div class="row">
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="openManualModal()" class="btn btn-primary"><svg class="w-4 h-4"><use href="#i-user-plus"/></svg><span>Phân thủ công</span></button>
-          <button type="button" onclick="openHolidayModal()" class="btn"><svg class="w-4 h-4"><use href="#i-holiday"/></svg><span>Nghỉ lễ</span></button>
-          <button type="button" onclick="openBcsModal()" class="btn"><svg class="w-4 h-4"><use href="#i-shield"/></svg><span>BCS.txt</span></button>
+          <button type="button" onclick="openManualModal()" class="btn btn-primary">
+            <svg class="w-4 h-4"><use href="#i-user-plus"/></svg><span>Phân thủ công</span>
+          </button>
+          <button type="button" onclick="openHolidayModal()" class="btn">
+            <svg class="w-4 h-4"><use href="#i-holiday"/></svg><span>Nghỉ lễ</span>
+          </button>
+          <button type="button" onclick="openBcsModal()" class="btn">
+            <svg class="w-4 h-4"><use href="#i-shield"/></svg><span>BCS.txt</span>
+          </button>
         </div>
-        <button type="button" onclick="resetData()" class="btn btn-sm" title="Khôi phục mặc định"><svg class="w-3.5 h-3.5"><use href="#i-reset"/></svg><span>Reset</span></button>
+        <button type="button" onclick="resetData()" class="btn btn-sm" title="Khôi phục mặc định">
+          <svg class="w-3.5 h-3.5"><use href="#i-reset"/></svg><span>Reset</span>
+        </button>
       </div>
       <div class="row">
         <div class="flex flex-wrap items-center gap-2">
           <input id="searchDateInput" type="date" class="px-3 py-1.5 text-sm" />
-          <button type="button" onclick="findByDate()" class="btn btn-sm"><svg class="w-3.5 h-3.5"><use href="#i-search"/></svg><span>Tìm ngày</span></button>
+          <button type="button" onclick="findByDate()" class="btn btn-sm">
+            <svg class="w-3.5 h-3.5"><use href="#i-search"/></svg><span>Tìm ngày</span>
+          </button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="syncBadgeText" class="text-xs font-medium muted">Chưa đồng bộ</span>
-          <button type="button" onclick="pullCloudData(true)" class="btn btn-sm btn-accent"><svg class="w-3.5 h-3.5"><use href="#i-cloud-down"/></svg><span>Tải dữ liệu</span></button>
-          <button type="button" onclick="openSyncModal()" class="btn btn-sm btn-primary"><svg class="w-3.5 h-3.5"><use href="#i-cloud-up"/></svg><span>Đẩy dữ liệu</span></button>
+          <span id="syncPill" class="sync-pill"><i class="sync-dot"></i><span id="syncBadgeText">Chưa đồng bộ</span></span>
+          <button type="button" onclick="pullCloudData(true)" class="btn btn-sm btn-accent">
+            <svg class="w-3.5 h-3.5"><use href="#i-cloud-down"/></svg><span>Tải dữ liệu</span>
+          </button>
+          <button type="button" onclick="openSyncModal()" class="btn btn-sm btn-primary">
+            <svg class="w-3.5 h-3.5"><use href="#i-cloud-up"/></svg><span>Đẩy dữ liệu</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <div id="dateSearchResult" class="hidden card p-3.5 flex items-center justify-between gap-3 mt-4">
+    <div id="dateSearchResult" class="hidden card p-3.5 flex items-center justify-between gap-3 mt-4 reveal">
       <div id="dateSearchContent" class="text-sm"></div>
       <button type="button" onclick="document.getElementById('dateSearchResult').classList.add('hidden')" class="btn btn-sm">Đóng</button>
     </div>
 
     <section id="sectionDuty" class="space-y-4 mt-6">
-      <div><h2 class="sec-title">Lịch trực nhật</h2><p class="text-xs muted mt-1">T2–T6 mỗi tuần · hiện tuần đã qua, tuần đang trực và các tuần kế tiếp.</p></div>
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Lịch trực nhật</h2>
+          <p class="text-xs muted mt-1">T2–T6 mỗi tuần · hiện tuần trước, tuần đang trực và 3 tuần kế tiếp.</p>
+        </div>
+      </div>
       <div id="weeksContainer" class="space-y-4"></div>
     </section>
 
     <section id="sectionViolation" class="hidden space-y-4 mt-6">
-      <div><h2 class="sec-title">Thống kê vi phạm</h2><p class="text-xs muted mt-1">Cùng 1 mục lớn (Chuyên cần / Tác phong / Kỷ luật) đủ 3 lần thì cảnh báo. Khác mục không cộng dồn.</p></div>
-      <div id="repeatWarningSection" class="hidden warn-banner">
-        <div class="flex items-center gap-2 text-sm font-extrabold" style="color: var(--danger);"><svg class="w-4 h-4 shrink-0"><use href="#i-alert"/></svg><span>Cảnh báo từ 3 lần trở lên trong cùng 1 mục lớn</span></div>
-        <div id="repeatWarningList" class="warn-grid"></div>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <input id="violationSearch" type="text" oninput="renderViolations()" placeholder="Tìm tên học sinh, mục hoặc lỗi..." class="w-full sm:w-80 px-3.5 py-2 text-sm" />
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="downloadViolationsPng()" class="btn"><svg class="w-4 h-4"><use href="#i-image"/></svg><span>Xuất PNG</span></button>
-          <button type="button" onclick="openAddViolationModal()" class="btn btn-primary"><svg class="w-4 h-4"><use href="#i-plus"/></svg><span>Thêm lỗi</span></button>
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Thống kê vi phạm</h2>
+          <p class="text-xs muted mt-1">Cùng 1 mục lớn (Chuyên cần / Tác phong / Kỷ luật) đủ 3 lần thì cảnh báo. Khác mục không cộng dồn.</p>
         </div>
       </div>
+
+      <div id="repeatWarningSection" class="hidden warn-banner">
+        <div class="flex items-center gap-2 text-sm font-extrabold" style="color: var(--danger);">
+          <svg class="w-4 h-4 shrink-0"><use href="#i-alert"/></svg>
+          <span>Cảnh báo từ 3 lần trở lên trong cùng 1 mục lớn</span>
+        </div>
+        <div id="repeatWarningList" class="warn-grid"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="relative w-full sm:w-80">
+          <input id="violationSearch" type="text" oninput="renderViolations()" placeholder="Tìm tên học sinh, mục hoặc lỗi..." class="w-full px-3.5 py-2 text-sm" />
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button type="button" onclick="downloadViolationsPng()" class="btn flex-1 sm:flex-initial">
+            <svg class="w-4 h-4"><use href="#i-image"/></svg><span>Xuất PNG</span>
+          </button>
+          <button type="button" onclick="openAddViolationModal()" class="btn btn-primary flex-1 sm:flex-initial">
+            <svg class="w-4 h-4"><use href="#i-plus"/></svg><span>Thêm lỗi</span>
+          </button>
+        </div>
+      </div>
+
       <div id="violationTableBody" class="vgrid"></div>
     </section>
   </div>
 
   <footer class="text-center text-xs muted py-6">Lớp 12A1 · THPT Nguyễn Khuyến · 2026 – 2027</footer>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- MODAL XEM TRƯỚC & LƯU ẢNH PNG (TƯƠNG THÍCH IPHONE SAFARI) -->
+  <div id="exportImageModal" class="modal-backdrop hidden">
+    <div class="modal-box space-y-4" style="max-width: 38rem;">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="exportModalTitle" class="text-base font-extrabold">Xuất ảnh PNG</h3>
+          <p class="text-xs muted mt-0.5">Xem trước trước khi lưu về máy</p>
+        </div>
+        <button type="button" onclick="closeModal('exportImageModal')" class="btn btn-sm">&times;</button>
+      </div>
+
+      <div class="preview-frame">
+        <img id="exportPreviewImg" alt="Ảnh xuất PNG 12A1" />
+      </div>
+
+      <p id="exportIosHint" class="text-xs text-center muted leading-relaxed">
+        Trên <b>iPhone Safari</b>: bấm <b>Lưu vào Ảnh / Chia sẻ</b> → chọn <b>Lưu hình ảnh</b>, hoặc <b>nhấn giữ trực tiếp vào hình</b> để lưu.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="btnSharePng" type="button" onclick="shareExportedPng()" class="btn btn-primary flex-1 sm:flex-initial">
+          <svg class="w-4 h-4"><use href="#i-share"/></svg>
+          <span>Lưu vào Ảnh / Chia sẻ</span>
+        </button>
+        <button type="button" onclick="downloadExportedPng()" class="btn flex-1 sm:flex-initial">
+          <svg class="w-4 h-4"><use href="#i-download"/></svg>
+          <span>Tải file PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL ĐỔI LAYOUT & BẢNG MÀU -->
   <div id="displayModal" class="modal-backdrop hidden">
@@ -498,15 +786,15 @@
       </div>
 
       <div class="space-y-2">
-        <div class="text-xs font-bold uppercase" style="color: var(--muted);">Kiểu layout</div>
+        <div class="text-xs font-bold uppercase muted">Kiểu layout</div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="selectLayoutMode('pc')" class="btn">PC</button>
-          <button type="button" onclick="selectLayoutMode('mobile')" class="btn">Điện thoại</button>
+          <button id="layoutPcBtn" type="button" onclick="selectLayoutMode('pc')" class="btn">PC</button>
+          <button id="layoutMobBtn" type="button" onclick="selectLayoutMode('mobile')" class="btn">Điện thoại</button>
         </div>
       </div>
 
       <div class="space-y-2">
-        <div class="text-xs font-bold uppercase" style="color: var(--muted);">Cặp màu phối</div>
+        <div class="text-xs font-bold uppercase muted">Cặp màu phối</div>
         <div id="paletteList" class="palette-grid"></div>
       </div>
     </div>
@@ -522,18 +810,18 @@
 
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-bold mb-1" style="color: var(--muted);">Ngày trực</label>
+          <label class="block text-xs font-bold mb-1 muted">Ngày trực</label>
           <input id="manualDate" type="date" class="w-full px-3 py-2" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1" style="color: var(--muted);">HS 1</label>
+          <label class="block text-xs font-bold mb-1 muted">HS 1</label>
           <select id="manualStudent1" onchange="onManualStudent1Change()" class="w-full px-3 py-2"></select>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold" style="color: var(--muted);">HS 2</label>
+            <label class="text-xs font-bold muted">HS 2</label>
             <div class="flex gap-1">
               <button type="button" id="hs2ModeNextBtn" onclick="setHs2Mode('next')" class="btn btn-sm btn-primary">STT kế</button>
               <button type="button" id="hs2ModeCustomBtn" onclick="setHs2Mode('custom')" class="btn btn-sm">Tùy chọn</button>
@@ -542,13 +830,13 @@
           <select id="manualStudent2" class="w-full px-3 py-2"></select>
         </div>
 
-        <p class="text-xs" style="color: var(--muted);">
+        <p class="text-xs muted">
           Nếu ngày chọn đang có người trực, người trực cũ sẽ được đẩy sang ca/ngày tiếp theo.
         </p>
       </div>
 
       <div class="flex items-center justify-between gap-2 pt-2">
-        <button id="btnDeleteManualDuty" type="button" onclick="deleteManualDuty()" class="btn btn-sm hidden" style="color: var(--danger); border-color: var(--danger);">
+        <button id="btnDeleteManualDuty" type="button" onclick="deleteManualDuty()" class="btn btn-sm btn-danger hidden">
           Xóa ca thủ công
         </button>
         <div class="flex items-center gap-2 ml-auto">
@@ -612,15 +900,15 @@
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block font-bold mb-1" style="color: var(--muted);">Repo (owner/repo)</label>
+          <label class="block font-bold mb-1 muted">Repo (owner/repo)</label>
           <input id="ghRepoInput" type="text" class="w-full px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="block font-bold mb-1" style="color: var(--muted);">File dữ liệu</label>
+          <label class="block font-bold mb-1 muted">File dữ liệu</label>
           <input id="ghDataPathInput" type="text" class="w-full px-3 py-2 text-sm" />
         </div>
         <div>
-          <label class="block font-bold mb-1" style="color: var(--muted);">GitHub Token</label>
+          <label class="block font-bold mb-1 muted">GitHub Token</label>
           <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 text-sm" />
         </div>
       </div>
@@ -645,26 +933,28 @@
 
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-xs font-bold mb-1" style="color: var(--muted);">Học sinh / Tập thể</label>
+          <label class="block text-xs font-bold mb-1 muted">Tìm nhanh học sinh</label>
+          <input id="violStudentSearch" type="text" oninput="filterViolationStudentOptions(this.value)" placeholder="Gõ tên hoặc STT để lọc..." class="w-full px-3 py-2 mb-2" />
+          <label class="block text-xs font-bold mb-1 muted">Học sinh / Tập thể</label>
           <select id="violTargetSelect" class="w-full px-3 py-2"></select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1" style="color: var(--muted);">Ngày</label>
+          <label class="block text-xs font-bold mb-1 muted">Ngày</label>
           <input id="violDateInput" type="date" class="w-full px-3 py-2" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold mb-1" style="color: var(--muted);">Lỗi vi phạm (không tính vắng có phép)</label>
+          <label class="block text-xs font-bold mb-1 muted">Lỗi vi phạm (không tính vắng có phép)</label>
           <select id="violCatalogSelect" onchange="onSelectViolationCatalog(this.value)" class="w-full px-3 py-2"></select>
         </div>
 
         <div id="violCustomWrap" class="hidden">
-          <label class="block text-xs font-bold mb-1" style="color: var(--muted);">Tên lỗi khác</label>
+          <label class="block text-xs font-bold mb-1 muted">Tên lỗi khác</label>
           <input id="violTypeInput" type="text" class="w-full px-3 py-2" placeholder="Nhập lỗi khác..." />
         </div>
 
-        <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+        <label class="inline-flex items-center gap-2.5 text-xs font-semibold cursor-pointer pt-1">
           <input id="violAddDutyCheckbox" type="checkbox" checked />
           <span>Ưu tiên đi trực bù</span>
         </label>
@@ -672,11 +962,10 @@
 
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal('addViolationModal')" class="btn btn-sm">Hủy</button>
-        <button type="button" onclick="submitNewViolation()" class="btn btn-sm btn-primary">Lưu</button>
+        <button type="button" onclick="submitNewViolation()" class="btn btn-sm btn-primary">Lưu lỗi</button>
       </div>
     </div>
   </div>
-
 
   <script>
     const STUDENTS = [
@@ -741,7 +1030,6 @@
       { id: "wisteria-apricot", label: "Oải Hương + Mơ Chín", c1: "#6d597a", c2: "#fdba74" },
       { id: "cream-cloud", label: "Xanh Lam + Mây", c1: "#2563eb", c2: "#cbd5e1" },
 
-      // Các cặp lấy từ "Bảng phối màu outfit" (c1/c2 = màu mẫu hiển thị, p/a = màu dùng cho web)
       { id: "yellow-black", label: "Vàng + Đen", c1: "#f6e24b", c2: "#1a1a1a", mix: true, p: "#1f2937", a: "#facc15", pd: "#facc15", ad: "#fde68a" },
       { id: "yellow-sky", label: "Vàng + Xanh nhạt", c1: "#f6e24b", c2: "#bfe0f7", mix: true, p: "#2b7fb8", a: "#f5c518" },
       { id: "yellow-lilac", label: "Vàng + Tím", c1: "#f6e24b", c2: "#b79be3", mix: true, p: "#7b5cc0", a: "#f2d33a" },
@@ -765,7 +1053,6 @@
       { id: "lime-plum", label: "Xanh lá + Tím", c1: "#9bd36a", c2: "#8b4a8f", mix: true, p: "#4d8a2e", a: "#9a5aa0", ad: "#c58bcb" }
     ];
 
-    // Sinh CSS biến màu cho các cặp màu phối
     (function injectPaletteVars() {
       const css = COLOR_PALETTES.filter(x => x.mix).map(x =>
         `body[data-palette="${x.id}"]{--p:${x.p};--a:${x.a};${x.pd ? `--pd:${x.pd};` : ""}${x.ad ? `--ad:${x.ad};` : ""}}`
@@ -870,13 +1157,42 @@ Bí thư - Gia An`;
     let hasDirtyCloudChanges = false;
     let editingManualDate = "";
     let hs2SelectionMode = "next";
+    let currentExportPng = { blob: null, dataUrl: "", filename: "12A1.png", title: "Xuất ảnh PNG" };
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
+    const jsStr = s => esc(String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+
     const norm = s => String(s ?? '').toLowerCase().normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+
+    function showToast(msg, type = "") {
+      const wrap = document.getElementById("toastWrap");
+      if (!wrap) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(6px)";
+        el.style.transition = "all .2s ease";
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    function syncThemeMeta() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const useEl = document.getElementById("themeIconUse");
+      if (useEl) useEl.setAttribute("href", isDark ? "#i-sun" : "#i-moon");
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) {
+        const bg = getComputedStyle(document.body).getPropertyValue("--bg").trim() || (isDark ? "#07111e" : "#f0f7ff");
+        meta.setAttribute("content", bg);
+      }
+    }
 
     function findStudent(queryName) {
       if (!queryName) return null;
@@ -1001,16 +1317,12 @@ Bí thư - Gia An`;
       return result;
     }
 
-    // Chia ca: gom liên tục từng 2 ngày học (không reset theo tuần).
-    // Nhờ vậy T6 ghép với T2 tuần sau (cùng 1 cặp trực): tuần này T2T3|T4T5|T6, tuần sau T2|T3T4|T5T6...
-    // Có ngày nghỉ lễ thì ngày đó bị bỏ qua và các ca tự dồn lên.
     function chunkSchoolDays(days) {
       const out = [];
       for (let i = 0; i < days.length; i += 2) out.push(days.slice(i, i + 2));
       return out;
     }
 
-    // Lịch chuẩn không xét vi phạm & không xét phân thủ công
     function buildBaseScheduleOnly() {
       const exempt = getExemptNames();
       const holidays = new Set((state.holidays || []).map(h => h.date));
@@ -1066,7 +1378,6 @@ Bí thư - Gia An`;
       document.getElementById("baseSttNext").innerHTML = fmtPair(nextPair);
     }
 
-    // Danh sách ca trực phẳng (mỗi ca = 1 cặp học sinh, có thể kéo dài qua 2 tuần: T6 + T2)
     function buildShiftList() {
       const exempt = getExemptNames();
       const holidays = new Set((state.holidays || []).map(h => h.date));
@@ -1115,7 +1426,6 @@ Bí thư - Gia An`;
       return shifts;
     }
 
-    // Gom ca theo tuần để hiển thị. Ca bắc cầu T6 -> T2 xuất hiện ở cả 2 tuần (cùng 1 cặp trực).
     function buildAllWeeksSchedule() {
       const weekMap = new Map();
       for (const sh of buildShiftList()) {
@@ -1156,12 +1466,14 @@ Bí thư - Gia An`;
     }
 
     function renderWeeks() {
-      setTimeout(renderTodayDuty, 0);
       const today = getRealToday();
       const todayIso = formatIsoDate(today);
       const dayNames = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
       document.getElementById("todayWeekday").textContent = dayNames[today.getDay()];
-      document.getElementById("todayLabel").textContent = `${formatShortDate(today)}/${today.getFullYear()}`;
+      document.getElementById("todayDayNum").textContent = String(today.getDate()).padStart(2, "0");
+      document.getElementById("todayMonthYear").textContent = `Th${today.getMonth() + 1}/${today.getFullYear()}`;
+
+      renderTodayDuty();
       renderBaseSttIndicators();
 
       const nowMon = getWeekMonday(today);
@@ -1171,7 +1483,7 @@ Bí thư - Gia An`;
         const mon = toDateObj(wk.weekMonday);
         const fri = new Date(mon);
         fri.setDate(mon.getDate() + 4);
-        const pastStyle = !wk.isCurrent && wk.weekMonday < nowMon ? "opacity-70" : "";
+        const pastStyle = !wk.isCurrent && wk.weekMonday < nowMon ? "opacity-75" : "";
 
         const shiftsHtml = wk.shifts.map(sh => {
           const isToday = sh.days.some(d => formatIsoDate(d) === todayIso);
@@ -1209,7 +1521,7 @@ Bí thư - Gia An`;
         }).join("");
 
         return `
-          <article class="card p-4 sm:p-5 ${pastStyle}">
+          <article class="card week-card p-4 sm:p-5 ${wk.isCurrent ? "is-current" : ""} ${pastStyle}">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
               <div class="flex items-center gap-2.5 flex-wrap">
                 <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--primary);">
@@ -1219,7 +1531,7 @@ Bí thư - Gia An`;
               </div>
               <button type="button" class="btn btn-sm" onclick="downloadWeekPng('${wk.weekMonday}')">
                 <svg class="w-3.5 h-3.5"><use href="#i-image"/></svg>
-                <span>PNG</span>
+                <span>Xuất PNG</span>
               </button>
             </div>
             <div class="shift-grid">${shiftsHtml}</div>
@@ -1244,7 +1556,6 @@ Bí thư - Gia An`;
 
     function openEditShiftModal(startDate) {
       const targetShift = buildShiftList().find(sh => sh.startDate === startDate) || null;
-
       const exempt = getExemptNames();
       editingManualDate = startDate;
       document.getElementById("manualModalTitle").textContent = "Sửa phân công trực";
@@ -1280,7 +1591,6 @@ Bí thư - Gia An`;
       document.getElementById("manualModal").classList.remove("hidden");
     }
 
-    // Khi phân thủ công vào ngày có người trực -> đẩy người trực cũ sang ca/ngày tiếp theo
     function submitManualDuty() {
       const startDate = document.getElementById("manualDate").value;
       const s1 = document.getElementById("manualStudent1").value;
@@ -1291,14 +1601,11 @@ Bí thư - Gia An`;
       if (!startDate || !s1) return;
 
       const flat = buildShiftList().map(sh => ({ startDate: sh.startDate, days: sh.days, students: [...sh.students] }));
-
-      // Chọn ngày nào trong ca cũng được (vd T2 của ca T6+T2)
       const targetIdx = flat.findIndex(sh => sh.startDate === startDate || sh.days.some(d => formatIsoDate(d) === startDate));
       if (targetIdx !== -1) {
         const oldPair = flat[targetIdx].students.filter(Boolean);
         flat[targetIdx].students = [s1, s2].filter(Boolean);
 
-        // Đẩy người trực cũ sang các ca sau
         if (oldPair.length > 0 && targetIdx + 1 < flat.length) {
           const tailQueue = [];
           for (let i = targetIdx + 1; i < flat.length; i++) {
@@ -1332,12 +1639,12 @@ Bí thư - Gia An`;
       saveState();
       closeModal("manualModal");
       renderWeeks();
+      showToast("Đã cập nhật lịch trực!", "ok");
     }
 
     function removePersonFromShift(startDate, slotIndex) {
       const exempt = getExemptNames();
       const flatShifts = buildShiftList().map(sh => ({ startDate: sh.startDate, students: [...sh.students] }));
-
       const startIdx = flatShifts.findIndex(s => s.startDate === startDate);
       if (startIdx === -1) return;
 
@@ -1362,6 +1669,7 @@ Bí thư - Gia An`;
 
       saveState();
       renderWeeks();
+      showToast("Đã dồn người kế lên thay!");
     }
 
     function deleteManualDuty() {
@@ -1370,59 +1678,220 @@ Bí thư - Gia An`;
       saveState();
       closeModal("manualModal");
       renderWeeks();
+      showToast("Đã xóa ca thủ công!");
     }
 
-    function downloadWeekPng(weekMonday) {
+    // ===== CANVAS HELPERS & XUẤT ẢNH CHUẨN IPHONE SAFARI =====
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || "").split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth || !line) {
+          line = test;
+        } else {
+          lines.push(line);
+          line = word;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function getCanvasThemeColors() {
+      const cs = getComputedStyle(document.body);
+      return {
+        primary: cs.getPropertyValue("--primary").trim() || "#0284c7",
+        accent: cs.getPropertyValue("--accent").trim() || "#0ea5e9",
+        primarySoft: "#e0f2fe",
+        bg: "#f8fafc",
+        surface: "#ffffff",
+        text: "#0f2942",
+        muted: "#526b82",
+        border: "#dbe6f2",
+        danger: "#dc2626",
+        dangerSoft: "#fef2f2"
+      };
+    }
+
+    async function openExportPngModal(canvas, filename, title) {
+      const dataUrl = canvas.toDataURL("image/png");
+      const blob = await new Promise(resolve => {
+        if (canvas.toBlob) {
+          canvas.toBlob(b => resolve(b), "image/png");
+        } else {
+          resolve(null);
+        }
+      });
+
+      currentExportPng = { blob, dataUrl, filename, title };
+      document.getElementById("exportModalTitle").textContent = title;
+      document.getElementById("exportPreviewImg").src = dataUrl;
+
+      const shareBtn = document.getElementById("btnSharePng");
+      const canShare = canSharePngFile();
+      shareBtn.classList.toggle("hidden", !canShare);
+
+      document.getElementById("exportImageModal").classList.remove("hidden");
+    }
+
+    function canSharePngFile() {
+      try {
+        if (!navigator.share || !navigator.canShare || !currentExportPng.blob) return false;
+        const file = new File([currentExportPng.blob], currentExportPng.filename, { type: "image/png" });
+        return navigator.canShare({ files: [file] });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function shareExportedPng() {
+      if (!currentExportPng.blob) {
+        showToast("Hãy nhấn giữ trực tiếp vào hình để lưu!", "err");
+        return;
+      }
+      try {
+        const file = new File([currentExportPng.blob], currentExportPng.filename, { type: "image/png" });
+        await navigator.share({
+          files: [file],
+          title: currentExportPng.title
+        });
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        showToast("Hãy nhấn giữ vào ảnh để Lưu vào Ảnh!");
+      }
+    }
+
+    function downloadExportedPng() {
+      try {
+        const a = document.createElement("a");
+        let objectUrl = "";
+        if (currentExportPng.blob) {
+          objectUrl = URL.createObjectURL(currentExportPng.blob);
+          a.href = objectUrl;
+        } else {
+          a.href = currentExportPng.dataUrl;
+        }
+        a.download = currentExportPng.filename;
+        a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (objectUrl) setTimeout(() => URL.revokeObjectURL(objectUrl), 5000);
+        showToast("Đang tải ảnh PNG...", "ok");
+      } catch (e) {
+        showToast("Hãy nhấn giữ vào ảnh để lưu!", "err");
+      }
+    }
+
+    async function downloadWeekPng(weekMonday) {
       const wk = buildAllWeeksSchedule().find(w => w.weekMonday === weekMonday);
       if (!wk) return;
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      const c = getCanvasThemeColors();
       const mon = toDateObj(wk.weekMonday);
       const fri = new Date(mon);
       fri.setDate(mon.getDate() + 4);
 
-      const width = 760;
-      const rowH = 76;
-      const height = 120 + wk.shifts.length * rowH;
+      const width = 820;
+      const cardGap = 14;
+      const cardH = 92;
+      const headerH = 112;
+      const footerH = 48;
+      const height = headerH + 24 + wk.shifts.length * (cardH + cardGap) + footerH;
+      const scale = width * height * 4 > 12000000 ? 1.5 : 2;
+
       const canvas = document.createElement("canvas");
-      canvas.width = width * 2;
-      canvas.height = height * 2;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
       const ctx = canvas.getContext("2d");
-      ctx.scale(2, 2);
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, width, height);
+
+      // Header gradient
+      const grad = ctx.createLinearGradient(0, 0, width, headerH);
+      grad.addColorStop(0, c.primary);
+      grad.addColorStop(1, c.accent);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, headerH);
+
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("LỚP 12A1 · THPT NGUYỄN KHUYẾN", 32, 38);
 
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = "#0284c7";
-      ctx.font = "bold 20px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText(`TRỰC NHẬT 12A1 (${formatShortDate(mon)} – ${formatShortDate(fri)}/${fri.getFullYear()})`, 28, 44);
+      ctx.font = "800 24px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`LỊCH TRỰC NHẬT (${formatShortDate(mon)} – ${formatShortDate(fri)}/${fri.getFullYear()})`, 32, 76);
 
-      let y = 92;
+      let y = headerH + 24;
       for (const sh of wk.shifts) {
-        ctx.fillStyle = "#0284c7";
-        ctx.font = "bold 15px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText(sh.label, 28, y);
+        drawRoundRect(ctx, 28, y, width - 56, cardH, 16);
+        ctx.fillStyle = c.surface;
+        ctx.fill();
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
 
-        ctx.fillStyle = "#0f2942";
-        ctx.font = "600 15px 'Be Vietnam Pro', sans-serif";
+        // Date pill
+        drawRoundRect(ctx, 44, y + 18, 178, 34, 10);
+        ctx.fillStyle = c.primarySoft;
+        ctx.fill();
+        ctx.fillStyle = c.primary;
+        ctx.font = "800 14px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(sh.label, 56, y + 40);
+
+        if (sh.link) {
+          ctx.fillStyle = c.muted;
+          ctx.font = "600 11.5px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText(`↔ Cùng ca ${sh.link}`, 46, y + 72);
+        }
+
         sh.students.forEach((p, idx) => {
+          if (!p) return;
           const st = findStudent(p);
-          const txt = st ? `#${st.stt} ${st.name}` : p;
-          ctx.fillText(txt, 220, y + idx * 22);
+          const female = isFemale(p);
+          const py = y + 20 + idx * 32;
+
+          drawRoundRect(ctx, 246, py, 44, 24, 7);
+          ctx.fillStyle = female ? "rgba(219,39,119,0.14)" : "rgba(2,132,199,0.14)";
+          ctx.fill();
+          ctx.fillStyle = female ? "#be185d" : "#0369a1";
+          ctx.font = "800 12.5px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText(st ? `#${st.stt}` : "—", 255, py + 16.5);
+
+          ctx.fillStyle = c.text;
+          ctx.font = "700 15.5px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText(st ? st.name : p, 302, py + 17);
         });
 
-        ctx.strokeStyle = "#e2e8f0";
-        ctx.beginPath();
-        ctx.moveTo(28, y + 36);
-        ctx.lineTo(width - 28, y + 36);
-        ctx.stroke();
-        y += rowH;
+        y += cardH + cardGap;
       }
 
-      const link = document.createElement("a");
-      link.download = `Truc_Nhat_12A1_${formatShortDate(mon).replace("/", "-")}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      ctx.fillStyle = c.muted;
+      ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Xuất lúc ${new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} · ${formatShortDate(getRealToday())}/${getRealToday().getFullYear()}`, 32, height - 20);
+
+      const fname = `Truc_Nhat_12A1_${formatShortDate(mon).replace("/", "-")}.png`;
+      await openExportPngModal(canvas, fname, `Lịch trực tuần ${formatShortDate(mon)} – ${formatShortDate(fri)}`);
     }
 
-    // Vi phạm & cảnh báo từ 3 lần trở lên trong cùng 1 mục lớn
+    // ===== VI PHẠM =====
     function getGroupedViolationsByStudent() {
       const byStudent = [];
       const sMap = new Map();
@@ -1477,12 +1946,16 @@ Bí thư - Gia An`;
       const el = document.getElementById("todayDuty");
       if (!el) return;
       const t = getRealToday(), iso = formatIsoDate(t), dow = t.getDay();
-      const msg = s => { el.innerHTML = `<span class="text-sm muted">${s}</span>`; };
+      const msg = s => { el.innerHTML = `<span class="text-sm muted font-medium">${s}</span>`; };
       const hol = (state.holidays || []).find(h => h.date === iso);
       if (hol) return msg(`Nghỉ lễ — ${esc(hol.note)}`);
       if (dow === 0 || dow === 6) return msg("Cuối tuần, không có ca trực.");
       let found = null;
-      for (const wk of buildAllWeeksSchedule()) for (const sh of wk.shifts) if (sh.days.some(d => formatIsoDate(d) === iso)) found = sh;
+      for (const wk of buildAllWeeksSchedule()) {
+        for (const sh of wk.shifts) {
+          if (sh.days.some(d => formatIsoDate(d) === iso)) found = sh;
+        }
+      }
       const names = found ? found.students.filter(Boolean) : [];
       if (!names.length) return msg("Chưa có ca trực hôm nay.");
       el.innerHTML = names.map(n => {
@@ -1497,8 +1970,10 @@ Bí thư - Gia An`;
       const warnList = document.getElementById("repeatWarningList");
       warnSec.classList.toggle("hidden", alerts.length === 0);
       warnList.innerHTML = alerts.map(a => `
-        <div class="warn-card"><div class="top"><span>${esc(a.name)}</span><span class="pill pill-bad">${a.total} lần</span></div>
-        <div class="cat">${esc(a.category)}</div></div>`).join("");
+        <div class="warn-card">
+          <div class="top"><span>${esc(a.name)}</span><span class="pill pill-bad">${a.total} lần</span></div>
+          <div class="cat">${esc(a.category)}</div>
+        </div>`).join("");
 
       const all = getGroupedViolationsByStudent();
       document.getElementById("statViol").textContent = all.reduce((s, x) => s + x.totalCount, 0);
@@ -1507,7 +1982,8 @@ Bí thư - Gia An`;
       const kw = norm(document.getElementById("violationSearch")?.value || "");
       const CATS = ["I. Chuyên cần", "II. Tác phong", "III. Kỷ luật"];
       const warnedNames = new Set(alerts.map(a => a.name));
-      const rows = all.filter(st => !kw || norm(st.name).includes(kw) || st.errors.some(e => norm(e.errName).includes(kw) || norm(e.category).includes(kw)))
+      const rows = all
+        .filter(st => !kw || norm(st.name).includes(kw) || st.errors.some(e => norm(e.errName).includes(kw) || norm(e.category).includes(kw)))
         .sort((a, b) => (warnedNames.has(b.name) - warnedNames.has(a.name)) || (b.totalCount - a.totalCount));
 
       const box = document.getElementById("violationTableBody");
@@ -1517,7 +1993,7 @@ Bí thư - Gia An`;
       }
 
       box.innerHTML = rows.map(st => {
-        const safeName = st.name.replace(/'/g, "\\'");
+        const safeName = jsStr(st.name);
         const warned = warnedNames.has(st.name);
         const meters = CATS.map(c => {
           const n = st.errors.filter(e => e.category === c).reduce((s, e) => s + e.count, 0);
@@ -1525,10 +2001,14 @@ Bí thư - Gia An`;
           return `<div><div class="meter-top"><span>${c.replace(/^[IV]+\.\s*/, "")}</span><b>${n}/3</b></div><div class="bar"><i class="${cls}" style="width:${Math.min(n, 3) / 3 * 100}%"></i></div></div>`;
         }).join("");
         const errs = st.errors.map(e => {
-          const safeErr = e.errName.replace(/'/g, "\\'");
+          const safeErr = jsStr(e.errName);
           return `
             <div class="verr">
-              <div class="min-w-0"><span class="tag">${esc(e.category.split(".")[0])}</span><span class="font-medium">${esc(e.errName)}</span> <span class="pill ${e.count >= 3 ? "pill-bad" : e.count === 2 ? "pill-warn" : "pill-ok"}">×${e.count}</span></div>
+              <div class="min-w-0 leading-snug">
+                <span class="tag">${esc(e.category.split(".")[0])}</span>
+                <span class="font-semibold">${esc(e.errName)}</span>
+                <span class="pill ${e.count >= 3 ? "pill-bad" : e.count === 2 ? "pill-warn" : "pill-ok"}">×${e.count}</span>
+              </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="adjustViolationCount('${safeName}', '${safeErr}', -1)" class="mini m" title="Trừ 1 lần">−1</button>
                 <button type="button" onclick="adjustViolationCount('${safeName}', '${safeErr}', 1)" class="mini" title="Cộng 1 lần">+1</button>
@@ -1565,76 +2045,188 @@ Bí thư - Gia An`;
       renderViolations();
     }
 
-    function downloadViolationsPng() {
+    async function downloadViolationsPng() {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const c = getCanvasThemeColors();
       const students = getGroupedViolationsByStudent();
       const alerts = getCategoryAlerts();
-      const width = 800;
-      const warnH = alerts.length ? 36 + alerts.length * 22 : 0;
-      const bodyH = students.length ? students.reduce((sum, s) => sum + Math.max(44, s.errors.length * 24 + 16), 0) : 44;
-      const height = 110 + warnH + bodyH;
+
+      const width = 840;
+      const headerH = 108;
+      const footerH = 44;
+
+      // Đo trước chiều cao từng dòng lỗi có tự xuống dòng
+      const measureCanvas = document.createElement("canvas");
+      const mCtx = measureCanvas.getContext("2d");
+      mCtx.font = "500 13px 'Be Vietnam Pro', sans-serif";
+
+      const prepared = students.map(st => {
+        const errBlocks = st.errors.map(e => {
+          const lines = wrapCanvasText(mCtx, `• [${e.category.split(".")[0]}] ${e.errName} (×${e.count})`, 380);
+          return { lines, count: e.count };
+        });
+        const totalLines = errBlocks.reduce((sum, b) => sum + b.lines.length, 0);
+        const rowH = Math.max(54, totalLines * 20 + 24);
+        return { ...st, errBlocks, rowH };
+      });
+
+      const warnH = alerts.length ? 48 + alerts.length * 22 : 0;
+      const bodyH = prepared.length ? prepared.reduce((s, r) => s + r.rowH + 10, 0) : 70;
+      const height = headerH + 24 + (warnH ? warnH + 16 : 0) + 36 + bodyH + footerH;
+      const scale = width * height * 4 > 12000000 ? 1.5 : 2;
 
       const canvas = document.createElement("canvas");
-      canvas.width = width * 2;
-      canvas.height = height * 2;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
       const ctx = canvas.getContext("2d");
-      ctx.scale(2, 2);
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, width, height);
+
+      const grad = ctx.createLinearGradient(0, 0, width, headerH);
+      grad.addColorStop(0, c.primary);
+      grad.addColorStop(1, c.accent);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, headerH);
+
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("LỚP 12A1 · THPT NGUYỄN KHUYẾN", 32, 36);
 
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = "#0284c7";
-      ctx.font = "bold 20px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText("THỐNG KÊ VI PHẠM 12A1", 28, 42);
+      ctx.font = "800 24px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`THỐNG KÊ VI PHẠM (${formatShortDate(getRealToday())}/${getRealToday().getFullYear()})`, 32, 74);
 
-      let y = 76;
+      let y = headerH + 22;
       if (alerts.length) {
-        ctx.fillStyle = "#fef2f2";
-        ctx.fillRect(28, y - 16, width - 56, warnH - 8);
-        ctx.fillStyle = "#dc2626";
-        ctx.font = "bold 12px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText("CẢNH BÁO TỪ 3 LẦN CÙNG MỤC LỚN:", 40, y + 2);
-        ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
-        alerts.forEach((a, idx) => ctx.fillText(`• ${a.name} — ${a.category} (${a.total} lần)`, 48, y + 20 + idx * 20));
-        y += warnH + 8;
+        drawRoundRect(ctx, 28, y, width - 56, warnH, 14);
+        ctx.fillStyle = c.dangerSoft;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(220,38,38,0.35)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = c.danger;
+        ctx.font = "800 13px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("CẢNH BÁO TỪ 3 LẦN TRỞ LÊN TRONG CÙNG 1 MỤC LỚN", 44, y + 24);
+
+        ctx.font = "600 12.5px 'Be Vietnam Pro', sans-serif";
+        alerts.forEach((a, idx) => {
+          ctx.fillText(`• ${a.name} — ${a.category} (${a.total} lần)`, 48, y + 46 + idx * 22);
+        });
+        y += warnH + 16;
       }
 
-      ctx.fillStyle = "#0f2942";
-      ctx.font = "bold 13px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText("STT", 28, y);
-      ctx.fillText("Họ tên", 85, y);
-      ctx.fillText("Lỗi", 310, y);
-      ctx.fillText("Tổng", 710, y);
+      // Header cột
+      ctx.fillStyle = c.muted;
+      ctx.font = "800 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("STT", 42, y + 14);
+      ctx.fillText("HỌ TÊN", 96, y + 14);
+      ctx.fillText("CHI TIẾT LỖI", 322, y + 14);
+      ctx.fillText("TỔNG", 748, y + 14);
       y += 28;
 
-      for (const st of students) {
-        ctx.fillStyle = "#526b82";
-        ctx.font = "600 13px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText(st.stt, 28, y);
+      if (!prepared.length) {
+        drawRoundRect(ctx, 28, y, width - 56, 56, 14);
+        ctx.fillStyle = c.surface;
+        ctx.fill();
+        ctx.fillStyle = c.muted;
+        ctx.font = "600 14px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Chưa có dữ liệu vi phạm.", 48, y + 34);
+      } else {
+        for (const st of prepared) {
+          drawRoundRect(ctx, 28, y, width - 56, st.rowH, 14);
+          ctx.fillStyle = c.surface;
+          ctx.fill();
+          ctx.strokeStyle = c.border;
+          ctx.lineWidth = 1;
+          ctx.stroke();
 
-        ctx.fillStyle = "#0f2942";
-        ctx.font = "bold 13px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText(st.name, 85, y);
+          ctx.fillStyle = c.muted;
+          ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText(st.stt, 42, y + 28);
 
-        ctx.fillStyle = "#334155";
-        ctx.font = "400 13px 'Be Vietnam Pro', sans-serif";
-        st.errors.forEach((e, idx) => ctx.fillText(`• [${e.category}] ${e.errName} (${e.count})`, 310, y + idx * 22));
+          ctx.fillStyle = c.text;
+          ctx.font = "700 14px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText(st.name, 96, y + 28);
 
-        ctx.fillStyle = st.totalCount >= 3 ? "#dc2626" : "#0284c7";
-        ctx.font = "bold 13px 'Be Vietnam Pro', sans-serif";
-        ctx.fillText(`${st.totalCount}`, 715, y);
+          let ly = y + 26;
+          ctx.font = "500 13px 'Be Vietnam Pro', sans-serif";
+          for (const b of st.errBlocks) {
+            ctx.fillStyle = b.count >= 3 ? c.danger : "#334155";
+            for (const ln of b.lines) {
+              ctx.fillText(ln, 322, ly);
+              ly += 20;
+            }
+          }
 
-        y += Math.max(40, st.errors.length * 22 + 14);
+          drawRoundRect(ctx, 742, y + 12, 46, 26, 999);
+          ctx.fillStyle = st.totalCount >= 3 ? c.dangerSoft : c.primarySoft;
+          ctx.fill();
+          ctx.fillStyle = st.totalCount >= 3 ? c.danger : c.primary;
+          ctx.font = "800 13px 'Be Vietnam Pro', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`${st.totalCount}`, 765, y + 30);
+          ctx.textAlign = "left";
+
+          y += st.rowH + 10;
+        }
       }
 
-      const link = document.createElement("a");
-      link.download = `Vi_Pham_12A1_${formatShortDate(getRealToday()).replace("/", "-")}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      ctx.fillStyle = c.muted;
+      ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Tổng ${students.reduce((s, x) => s + x.totalCount, 0)} lỗi · ${alerts.length} cảnh báo`, 32, height - 18);
+
+      const fname = `Vi_Pham_12A1_${formatShortDate(getRealToday()).replace("/", "-")}.png`;
+      await openExportPngModal(canvas, fname, "Thống kê vi phạm 12A1");
+    }
+
+    // ===== FIX NÚT THÊM LỖI =====
+    function filterViolationStudentOptions(keyword = "") {
+      const sel = document.getElementById("violTargetSelect");
+      if (!sel) return;
+      const curVal = sel.value;
+      const kw = norm(keyword);
+      const list = STUDENTS.filter(s => !kw || norm(s.name).includes(kw) || String(s.stt) === kw || `#${s.stt}` === kw);
+      let html = "";
+      if (!kw || norm("Tập thể lớp").includes(kw)) {
+        html += `<option value="Tập thể lớp">Tập thể lớp</option>`;
+      }
+      html += list.map(s => `<option value="${esc(s.name)}">#${s.stt} — ${esc(s.name)}</option>`).join("");
+      if (!html) html = `<option value="">Không tìm thấy học sinh</option>`;
+      sel.innerHTML = html;
+      if (curVal && Array.from(sel.options).some(o => o.value === curVal)) {
+        sel.value = curVal;
+      } else if (sel.options.length > 1 && sel.options[0].value === "Tập thể lớp" && kw) {
+        sel.selectedIndex = 1;
+      }
+    }
+
+    function openAddViolationModal() {
+      const searchEl = document.getElementById("violStudentSearch");
+      if (searchEl) searchEl.value = "";
+      filterViolationStudentOptions("");
+
+      const targetSel = document.getElementById("violTargetSelect");
+      if (targetSel && targetSel.options.length > 1) targetSel.selectedIndex = 1;
+
+      document.getElementById("violDateInput").value = formatIsoDate(getRealToday());
+
+      const catSel = document.getElementById("violCatalogSelect");
+      if (catSel && catSel.options.length > 0) catSel.selectedIndex = 0;
+
+      document.getElementById("violCustomWrap").classList.add("hidden");
+      document.getElementById("violTypeInput").value = "";
+      document.getElementById("violAddDutyCheckbox").checked = true;
+      document.getElementById("addViolationModal").classList.remove("hidden");
     }
 
     function onSelectViolationCatalog(val) {
       const wrap = document.getElementById("violCustomWrap");
       if (val === "__CUSTOM__") {
         wrap.classList.remove("hidden");
+        document.getElementById("violTypeInput").value = "";
         document.getElementById("violTypeInput").focus();
       } else {
         wrap.classList.add("hidden");
@@ -1644,11 +2236,23 @@ Bí thư - Gia An`;
 
     function submitNewViolation() {
       const target = document.getElementById("violTargetSelect").value;
-      const dateVal = document.getElementById("violDateInput").value;
+      const dateVal = document.getElementById("violDateInput").value || formatIsoDate(getRealToday());
       const catVal = document.getElementById("violCatalogSelect").value;
       const typeVal = catVal === "__CUSTOM__" ? document.getElementById("violTypeInput").value.trim() : catVal;
       const addDuty = Boolean(document.getElementById("violAddDutyCheckbox").checked);
-      if (!typeVal || isExcusedAbsence(typeVal)) return;
+
+      if (!target) {
+        showToast("Vui lòng chọn học sinh!", "err");
+        return;
+      }
+      if (!typeVal) {
+        showToast("Vui lòng nhập tên lỗi vi phạm!", "err");
+        return;
+      }
+      if (isExcusedAbsence(typeVal)) {
+        showToast("Không tính lỗi vắng có phép!", "err");
+        return;
+      }
 
       const finalName = findStudent(target)?.name || target;
       state.violations.push({ id: Date.now() + Math.random(), studentName: finalName, date: dateVal, type: typeVal });
@@ -1659,6 +2263,7 @@ Bí thư - Gia An`;
       saveState();
       closeModal("addViolationModal");
       renderAll();
+      showToast(`Đã thêm lỗi cho ${finalName}`, "ok");
     }
 
     function findByDate() {
@@ -1710,6 +2315,7 @@ Bí thư - Gia An`;
       saveState();
       renderHolidayList();
       renderWeeks();
+      showToast("Đã thêm ngày nghỉ lễ!", "ok");
     }
 
     function removeHolidayDate(dt) {
@@ -1722,7 +2328,7 @@ Bí thư - Gia An`;
     function renderHolidayList() {
       const box = document.getElementById("holidayListBox");
       if (!state.holidays.length) {
-        box.innerHTML = `<div class="text-xs" style="color: var(--muted);">Chưa có ngày nghỉ lễ.</div>`;
+        box.innerHTML = `<div class="text-xs muted">Chưa có ngày nghỉ lễ.</div>`;
         return;
       }
       box.innerHTML = state.holidays.map(h => {
@@ -1742,7 +2348,7 @@ Bí thư - Gia An`;
       document.getElementById("bcsModal").classList.remove("hidden");
     }
 
-    async function fetchGithubBcs(showAlert = false) {
+    async function fetchGithubBcs(showNotice = false) {
       const url = (document.getElementById("githubBcsUrl")?.value || state.githubBcsUrl || DEFAULT_GITHUB_BCS_URL).trim();
       if (!url) return;
       try {
@@ -1756,10 +2362,10 @@ Bí thư - Gia An`;
           const ta = document.getElementById("bcsTextarea");
           if (ta) ta.value = txt;
           renderWeeks();
-          if (showAlert) alert("Đã tải BCS.txt");
+          if (showNotice) showToast("Đã tải BCS.txt!", "ok");
         }
       } catch (e) {
-        if (showAlert) alert("Không tải được BCS.txt");
+        if (showNotice) showToast("Không tải được BCS.txt", "err");
       }
     }
 
@@ -1768,13 +2374,14 @@ Bí thư - Gia An`;
       saveState();
       closeModal("bcsModal");
       renderWeeks();
+      showToast("Đã lưu danh sách BCS!", "ok");
     }
 
     function setSyncBadge(text, synced = false) {
       const el = document.getElementById("syncBadgeText");
-      if (!el) return;
-      el.textContent = text;
-      el.style.color = synced ? "var(--primary)" : "var(--warn)";
+      const pill = document.getElementById("syncPill");
+      if (el) el.textContent = text;
+      if (pill) pill.classList.toggle("ok", synced);
     }
 
     function saveState(pushCloud = true) {
@@ -1802,9 +2409,9 @@ Bí thư - Gia An`;
         hasDirtyCloudChanges = false;
         renderAll();
         setSyncBadge("Đã đồng bộ", true);
-        if (showNotice) alert("Đã tải dữ liệu từ GitHub");
+        if (showNotice) showToast("Đã tải dữ liệu từ GitHub!", "ok");
       } catch (e) {
-        if (showNotice) alert("Chưa tải được dữ liệu từ GitHub");
+        if (showNotice) showToast("Chưa tải được dữ liệu từ GitHub", "err");
       }
     }
 
@@ -1813,7 +2420,7 @@ Bí thư - Gia An`;
       const path = (state.ghDataPath || DEFAULT_GH_DATA_PATH).trim();
       const token = (state.ghToken || "").trim();
       if (!repo || !path || !token) {
-        if (showNotice) alert("Vui lòng nhập GitHub Token");
+        if (showNotice) showToast("Vui lòng nhập GitHub Token", "err");
         return;
       }
 
@@ -1842,10 +2449,10 @@ Bí thư - Gia An`;
 
         hasDirtyCloudChanges = false;
         setSyncBadge(`Đã đồng bộ (${new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })})`, true);
-        if (showNotice) alert("Đã đồng bộ dữ liệu lên GitHub!");
+        if (showNotice) showToast("Đã đồng bộ dữ liệu lên GitHub!", "ok");
       } catch (e) {
         setSyncBadge("Lỗi đồng bộ", false);
-        if (showNotice) alert("Lỗi đồng bộ lên GitHub");
+        if (showNotice) showToast("Lỗi đồng bộ lên GitHub", "err");
       }
     }
 
@@ -1865,7 +2472,6 @@ Bí thư - Gia An`;
       await pushCloudData(true);
     }
 
-    // Xác nhận đồng bộ trước khi thoát web nếu còn thay đổi chưa đẩy
     window.addEventListener("beforeunload", (e) => {
       if (hasDirtyCloudChanges && state.ghToken) {
         e.preventDefault();
@@ -1886,7 +2492,14 @@ Bí thư - Gia An`;
     }
 
     function selectLayoutMode(mode) {
-      document.body.classList.toggle("layout-mobile", mode === "mobile");
+      const isMob = mode === "mobile";
+      document.body.classList.toggle("layout-mobile", isMob);
+      const pcBtn = document.getElementById("layoutPcBtn");
+      const mobBtn = document.getElementById("layoutMobBtn");
+      if (pcBtn && mobBtn) {
+        pcBtn.className = isMob ? "btn" : "btn btn-primary";
+        mobBtn.className = isMob ? "btn btn-primary" : "btn";
+      }
       try { localStorage.setItem(LAYOUT_KEY, mode); } catch (e) {}
     }
 
@@ -1898,6 +2511,7 @@ Bí thư - Gia An`;
       else document.body.removeAttribute("data-mix");
       try { localStorage.setItem(PALETTE_KEY, p); } catch (e) {}
       renderPaletteChoices();
+      syncThemeMeta();
     }
 
     function renderPaletteChoices() {
@@ -1916,12 +2530,14 @@ Bí thư - Gia An`;
 
     function openDisplayModal() {
       renderPaletteChoices();
+      selectLayoutMode(document.body.classList.contains("layout-mobile") ? "mobile" : "pc");
       document.getElementById("displayModal").classList.remove("hidden");
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle("dark");
       try { localStorage.setItem("theme_12a1", isDark ? "dark" : "light"); } catch (e) {}
+      syncThemeMeta();
     }
 
     function resetData() {
@@ -1940,6 +2556,7 @@ Bí thư - Gia An`;
       };
       saveState(Boolean(state.ghToken));
       renderAll();
+      showToast("Đã khôi phục mặc định!");
     }
 
     function loadState() {
@@ -1970,7 +2587,7 @@ Bí thư - Gia An`;
       const stuOpts = STUDENTS.map(s => `<option value="${esc(s.name)}">#${s.stt} — ${esc(s.name)}</option>`).join("");
       document.getElementById("manualStudent1").innerHTML = stuOpts;
       document.getElementById("manualStudent2").innerHTML = stuOpts;
-      document.getElementById("violTargetSelect").innerHTML = `<option value="Tập thể lớp">Tập thể lớp</option>` + stuOpts;
+      filterViolationStudentOptions("");
 
       const cats = ["I. Chuyên cần", "II. Tác phong", "III. Kỷ luật"];
       document.getElementById("violCatalogSelect").innerHTML = cats.map(cat => {
@@ -1986,7 +2603,6 @@ Bí thư - Gia An`;
     }
 
     function renderAll() {
-      renderTodayDuty();
       renderWeeks();
       renderViolations();
     }
@@ -1994,16 +2610,16 @@ Bí thư - Gia An`;
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach(m => m.classList.add("hidden"));
     });
-    document.addEventListener("mousedown", e => {
+    document.addEventListener("click", e => {
       if (e.target.classList?.contains("modal-backdrop")) e.target.classList.add("hidden");
     });
 
     loadState();
+    syncThemeMeta();
     populateSelects();
     renderAll();
     pullCloudData(false);
     fetchGithubBcs(false);
-
   </script>
 </body>
 </html>
