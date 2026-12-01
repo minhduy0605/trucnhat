@@ -72,6 +72,12 @@
       "studentName": "Nguyễn Minh Khang",
       "date": "2026-11-29",
       "type": "Trễ Chính khóa"
+    },
+    {
+      "id": 1796141903742.3853,
+      "studentName": "Trương Gia Nghi",
+      "date": "2026-12-01",
+      "type": "Trễ"
     }
   ],
   "manualInsertions": [
@@ -607,6 +613,7 @@
     }
   ],
   "priorityQueue": [
+    "Trương Gia Nghi",
     "Nguyễn Khắc Hoàng Minh",
     "Nguyễn Khắc Hoàng Minh",
     "Nguyễn Khắc Hoàng Minh",
