@@ -603,7 +603,7 @@
     <section class="hero enter">
       <div class="badge"><i></i><span>Năm học 2026 – 2027 · Lớp 12A1</span></div>
       <h1>Trực nhật gọn gàng,<br>nề nếp rõ ràng</h1>
-      <p>2 người trực 2 ngày liền. Nghỉ giữa chừng đẩy 1 ca tới 3 ngày học gần nhất rồi tự đẩy mạch các tuần sau.</p>
+      <p>2 người trực 2 ngày học liền nhau. Ca không vắt qua cuối tuần: nếu rơi vào T6 – T2 thì tách thành 2 ca 1 ngày, các tuần sau tự nối mạch.</p>
       <div class="glass today-card">
         <div class="leaf"><small id="todayWeekday"></small><b id="todayLabel"></b></div>
         <div class="duty-wrap"><div class="eyebrow duty-eyebrow"><span class="live-dot"></span>Hôm nay trực</div><div id="todayDuty" class="duty-grid"></div></div>
@@ -1147,47 +1147,22 @@ Bí thư - Gia An`;
     }
 
     /*
-     * Quy tắc chia ca:
-     * - Mặc định 2 ngày học liền nhau = 1 ca.
-     * - Nếu có ngày nghỉ chen giữa (hoặc sang tuần mới khi đã có ca 1 ngày lẻ):
-     *   ca hiện tại kéo dài tối đa 3 ngày học tới ngày học gần nhất (hoặc hết tuần khi đã sang tuần mới),
-     *   rồi ngắt ca và các ca sau tự đẩy ngày nối tiếp đúng theo ngày học thực tế.
+     * Quy tắc chia ca (khớp với dữ liệu đã lưu trên GitHub):
+     * - Lấy lần lượt từng cặp 2 ngày học liên tiếp = 1 ca (ngày nghỉ chen giữa không làm ca dài thêm,
+     *   ví dụ nghỉ 24/11 thì ca là T2 23/11 + T4 25/11).
+     * - Nếu cặp bị vắt qua cuối tuần (T6 + T2 tuần sau) thì tách thành 2 ca 1 ngày: T6 riêng, T2 riêng.
+     *   Nhờ vậy các tuần chẵn/lẻ xen kẽ: (T2T3)(T4T5)(T6) rồi (T2)(T3T4)(T5T6).
      */
     function buildShiftDateGroups(startIso, endIso, holidaySet) {
       const entries = getSchoolDaysWithGaps(startIso, endIso, holidaySet);
       const groups = [];
-      let i = 0;
-
-      while (i < entries.length) {
-        const firstEntry = entries[i];
-        const firstWk = getWeekMonday(firstEntry.date);
-        const grp = [firstEntry.date];
-        let j = i + 1;
-
-        if (j < entries.length) {
-          const secondEntry = entries[j];
-          const secondWk = getWeekMonday(secondEntry.date);
-
-          if (!secondEntry.hadGapBefore && firstWk === secondWk) {
-            // Hai ngày học liền kề trong cùng tuần -> ca 2 ngày chuẩn
-            grp.push(secondEntry.date);
-            j += 1;
-          } else {
-            // Có ngày nghỉ chen giữa hoặc đổi tuần khi mới có 1 ngày -> kéo dài tới ngày gần nhất (tối đa 3 ngày học)
-            while (j < entries.length && grp.length < 3) {
-              const cand = entries[j];
-              if (getWeekMonday(cand.date) !== firstWk && grp.length >= 2) break;
-              grp.push(cand.date);
-              j += 1;
-              if (getWeekMonday(cand.date) !== firstWk) break;
-            }
-          }
-        }
-
-        groups.push(grp);
-        i = j;
+      for (let i = 0; i < entries.length; i += 2) {
+        const a = entries[i].date;
+        const b = entries[i + 1]?.date;
+        if (!b) groups.push([a]);
+        else if (getWeekMonday(a) === getWeekMonday(b)) groups.push([a, b]);
+        else groups.push([a], [b]);
       }
-
       return groups;
     }
 
