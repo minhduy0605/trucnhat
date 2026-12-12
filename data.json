@@ -128,6 +128,12 @@
       "studentName": "Huỳnh Phúc An",
       "date": "2026-12-12",
       "type": "Ngồi sai sơ đồ lớp"
+    },
+    {
+      "id": 1797066533692.2327,
+      "studentName": "Trần Ngọc Minh Châu",
+      "date": "2026-12-12",
+      "type": "Ngồi sai sơ đồ lớp"
     }
   ],
   "manualInsertions": [
@@ -773,6 +779,7 @@
     }
   ],
   "priorityQueue": [
+    "Trần Ngọc Minh Châu",
     "Lưu Bảo Thy",
     "Trần Ngọc Minh Châu",
     "Nguyễn Ngọc Bảo Nhi",
