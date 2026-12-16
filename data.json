@@ -1,28 +1,77 @@
 {
-  "bcsText": "TTT1 - Gia Bảo\nTTT2 - Minh Châu\nTTT3 - Minh Đông\nTTT4 - Phúc An\nLớp trưởng - Bảo Nhi\nLớp phó học tập - Cát Tường\nLớp phó kỉ luật - Minh Duy\nLớp phó văn nghệ - Ngọc Linh\nBí thư - Gia An",
+  "bcs": [
+    {
+      "role": "TTT1",
+      "name": "Nguyễn Huỳnh Gia Bảo"
+    },
+    {
+      "role": "TTT2",
+      "name": "Trần Ngọc Minh Châu"
+    },
+    {
+      "role": "TTT3",
+      "name": "Ngô Minh Đông"
+    },
+    {
+      "role": "TTT4",
+      "name": "Huỳnh Phúc An"
+    },
+    {
+      "role": "Lớp trưởng",
+      "name": "Nguyễn Ngọc Bảo Nhi"
+    },
+    {
+      "role": "Lớp phó học tập",
+      "name": "Nguyễn Cát Tường"
+    },
+    {
+      "role": "Lớp phó kỉ luật",
+      "name": "Trần Minh Duy"
+    },
+    {
+      "role": "Lớp phó văn nghệ",
+      "name": "Trịnh Thị Ngọc Linh"
+    },
+    {
+      "role": "Bí thư",
+      "name": "Phù Lý Gia An"
+    }
+  ],
   "holidays": [
     {
-      "date": "2026-11-24",
+      "id": "h02026-11-24",
+      "from": "2026-11-24",
+      "to": "2026-11-24",
       "note": "văn hóa vn"
     },
     {
-      "date": "2026-12-07",
+      "id": "h12026-12-07",
+      "from": "2026-12-07",
+      "to": "2026-12-07",
       "note": "Nghỉ lễ"
     },
     {
-      "date": "2026-12-15",
+      "id": "h22026-12-15",
+      "from": "2026-12-15",
+      "to": "2026-12-15",
       "note": "Nghỉ lễ"
     },
     {
-      "date": "2026-12-16",
+      "id": "h32026-12-16",
+      "from": "2026-12-16",
+      "to": "2026-12-16",
       "note": "Nghỉ lễ"
     },
     {
-      "date": "2026-12-17",
+      "id": "h42026-12-17",
+      "from": "2026-12-17",
+      "to": "2026-12-17",
       "note": "Nghỉ lễ"
     },
     {
-      "date": "2026-12-18",
+      "id": "h52026-12-18",
+      "from": "2026-12-18",
+      "to": "2026-12-18",
       "note": "Nghỉ lễ"
     }
   ],
@@ -793,5 +842,6 @@
     "Trần Ngọc Minh Châu",
     "Nguyễn Ngọc Bảo Nhi",
     "Lê Ngân Hạnh"
-  ]
+  ],
+  "baseDone": 24
 }
