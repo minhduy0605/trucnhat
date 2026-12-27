@@ -493,338 +493,609 @@
     },
     {
       "startDate": "2026-12-28",
+      "students": [
+        "Nguyễn Ngọc Bảo Nhi",
+        "Trần Ngọc Minh Châu",
+        "Lưu Bảo Thy"
+      ],
+      "student1": "Nguyễn Ngọc Bảo Nhi",
+      "student2": "Trần Ngọc Minh Châu"
+    },
+    {
+      "startDate": "2026-12-29",
+      "students": [
+        "Nguyễn Ngọc Bảo Nhi",
+        "Trần Ngọc Minh Châu",
+        "Lưu Bảo Thy"
+      ],
+      "student1": "Nguyễn Ngọc Bảo Nhi",
+      "student2": "Trần Ngọc Minh Châu"
+    },
+    {
+      "startDate": "2026-12-31",
+      "students": [
+        "Nguyễn Ngọc Bảo Nhi",
+        "Trần Ngọc Minh Châu",
+        "Lưu Bảo Thy"
+      ],
+      "student1": "Nguyễn Ngọc Bảo Nhi",
+      "student2": "Trần Ngọc Minh Châu"
+    },
+    {
+      "startDate": "2027-01-04",
+      "students": [
+        "Võ Minh Trí",
+        "Ngô Gia Phú"
+      ],
       "student1": "Võ Minh Trí",
       "student2": "Ngô Gia Phú"
     },
     {
-      "startDate": "2026-12-29",
+      "startDate": "2027-01-06",
+      "students": [
+        "Cao Minh Phúc",
+        "Lê Thanh Quế Anh"
+      ],
       "student1": "Cao Minh Phúc",
       "student2": "Lê Thanh Quế Anh"
     },
     {
-      "startDate": "2026-12-31",
+      "startDate": "2027-01-08",
+      "students": [
+        "Nguyễn Ngọc Trâm Anh",
+        "Vũ Hoàng Gia Cát"
+      ],
       "student1": "Nguyễn Ngọc Trâm Anh",
       "student2": "Vũ Hoàng Gia Cát"
     },
     {
-      "startDate": "2027-01-04",
+      "startDate": "2027-01-11",
+      "students": [
+        "Nguyễn Hoàng Đạt",
+        "Lê Thủy Thiên Tú"
+      ],
       "student1": "Nguyễn Hoàng Đạt",
       "student2": "Lê Thủy Thiên Tú"
     },
     {
-      "startDate": "2027-01-06",
+      "startDate": "2027-01-12",
+      "students": [
+        "Tất Tấn Vĩ",
+        "Lưu Bảo Thy"
+      ],
       "student1": "Tất Tấn Vĩ",
       "student2": "Lưu Bảo Thy"
     },
     {
-      "startDate": "2027-01-08",
+      "startDate": "2027-01-14",
+      "students": [
+        "Nguyễn Khắc Hoàng Minh",
+        "Nguyễn Tiểu Long"
+      ],
       "student1": "Nguyễn Khắc Hoàng Minh",
       "student2": "Nguyễn Tiểu Long"
     },
     {
-      "startDate": "2027-01-11",
+      "startDate": "2027-01-18",
+      "students": [
+        "Nguyễn Minh Quân",
+        "Trịnh Tuấn Vỹ"
+      ],
       "student1": "Nguyễn Minh Quân",
       "student2": "Trịnh Tuấn Vỹ"
     },
     {
-      "startDate": "2027-01-12",
+      "startDate": "2027-01-20",
+      "students": [
+        "Nguyễn Thị Thảo Yến",
+        "Nguyễn Tiểu Long"
+      ],
       "student1": "Nguyễn Thị Thảo Yến",
       "student2": "Nguyễn Tiểu Long"
     },
     {
-      "startDate": "2027-01-14",
-      "student1": "Nguyễn Khắc Hoàng Minh",
-      "student2": "Lê Nguyễn Thảo My"
-    },
-    {
-      "startDate": "2027-01-18",
-      "student1": "Trương Gia Nghi",
-      "student2": "Lê Thủy Thiên Tú"
-    },
-    {
-      "startDate": "2027-01-20",
-      "student1": "Tất Tấn Vĩ",
-      "student2": "Trương Gia Phát"
-    },
-    {
       "startDate": "2027-01-22",
-      "student1": "Lê Ngân Hạnh",
+      "students": [
+        "Nguyễn Khắc Hoàng Minh",
+        "Lê Nguyễn Thảo My"
+      ],
+      "student1": "Nguyễn Khắc Hoàng Minh",
       "student2": "Lê Nguyễn Thảo My"
     },
     {
       "startDate": "2027-01-25",
+      "students": [
+        "Trương Gia Nghi",
+        "Lê Thủy Thiên Tú"
+      ],
+      "student1": "Trương Gia Nghi",
+      "student2": "Lê Thủy Thiên Tú"
+    },
+    {
+      "startDate": "2027-01-26",
+      "students": [
+        "Tất Tấn Vĩ",
+        "Trương Gia Phát"
+      ],
+      "student1": "Tất Tấn Vĩ",
+      "student2": "Trương Gia Phát"
+    },
+    {
+      "startDate": "2027-01-28",
+      "students": [
+        "Lê Ngân Hạnh",
+        "Lê Nguyễn Thảo My"
+      ],
+      "student1": "Lê Ngân Hạnh",
+      "student2": "Lê Nguyễn Thảo My"
+    },
+    {
+      "startDate": "2027-02-01",
+      "students": [
+        "Trương Gia Nghi",
+        "Trịnh Tuấn Vỹ"
+      ],
       "student1": "Trương Gia Nghi",
       "student2": "Trịnh Tuấn Vỹ"
     },
     {
-      "startDate": "2027-01-26",
+      "startDate": "2027-02-03",
+      "students": [
+        "Nguyễn Thị Thảo Yến",
+        "Nguyễn Trịnh Thiên"
+      ],
       "student1": "Nguyễn Thị Thảo Yến",
       "student2": "Nguyễn Trịnh Thiên"
     },
     {
-      "startDate": "2027-01-28",
+      "startDate": "2027-02-05",
+      "students": [
+        "Lâm Hoàng Gia Thuận",
+        "Lưu Bảo Thy"
+      ],
       "student1": "Lâm Hoàng Gia Thuận",
       "student2": "Lưu Bảo Thy"
     },
     {
-      "startDate": "2027-02-01",
+      "startDate": "2027-02-08",
+      "students": [
+        "Võ Minh Trí",
+        "Phạm Ngọc Hân"
+      ],
       "student1": "Võ Minh Trí",
       "student2": "Phạm Ngọc Hân"
     },
     {
-      "startDate": "2027-02-03",
+      "startDate": "2027-02-09",
+      "students": [
+        "Tô Thuận Hưng",
+        "Nguyễn Trần Nhân"
+      ],
       "student1": "Tô Thuận Hưng",
       "student2": "Nguyễn Trần Nhân"
     },
     {
-      "startDate": "2027-02-05",
+      "startDate": "2027-02-11",
+      "students": [
+        "Ngô Gia Phú",
+        "Cao Minh Phúc"
+      ],
       "student1": "Ngô Gia Phú",
       "student2": "Cao Minh Phúc"
     },
     {
-      "startDate": "2027-02-08",
+      "startDate": "2027-02-15",
+      "students": [
+        "Đoàn Nhật Quang",
+        "Văn Bùi Đăng Khôi"
+      ],
       "student1": "Đoàn Nhật Quang",
       "student2": "Văn Bùi Đăng Khôi"
     },
     {
-      "startDate": "2027-02-09",
+      "startDate": "2027-02-17",
+      "students": [
+        "Nguyễn Hồng Mỹ Kim",
+        "Vũ Hoàng Gia Cát"
+      ],
       "student1": "Nguyễn Hồng Mỹ Kim",
       "student2": "Vũ Hoàng Gia Cát"
     },
     {
-      "startDate": "2027-02-11",
+      "startDate": "2027-02-19",
+      "students": [
+        "Nguyễn Hoàng Đạt",
+        "Nguyễn Ngọc Đức"
+      ],
       "student1": "Nguyễn Hoàng Đạt",
       "student2": "Nguyễn Ngọc Đức"
     },
     {
-      "startDate": "2027-02-15",
+      "startDate": "2027-02-22",
+      "students": [
+        "Lê Ngân Hạnh",
+        "Ngô Gia Phú"
+      ],
       "student1": "Lê Ngân Hạnh",
       "student2": "Ngô Gia Phú"
     },
     {
-      "startDate": "2027-02-17",
+      "startDate": "2027-02-23",
+      "students": [
+        "Cao Minh Phúc",
+        "Vũ Thái Tâm"
+      ],
       "student1": "Cao Minh Phúc",
       "student2": "Vũ Thái Tâm"
     },
     {
-      "startDate": "2027-02-19",
+      "startDate": "2027-02-25",
+      "students": [
+        "Bùi Lê Như Thảo",
+        "Nguyễn Trịnh Thiên"
+      ],
       "student1": "Bùi Lê Như Thảo",
       "student2": "Nguyễn Trịnh Thiên"
     },
     {
-      "startDate": "2027-02-22",
+      "startDate": "2027-03-01",
+      "students": [
+        "Lâm Hoàng Gia Thuận",
+        "Vũ Thái Tâm"
+      ],
       "student1": "Lâm Hoàng Gia Thuận",
       "student2": "Vũ Thái Tâm"
     },
     {
-      "startDate": "2027-02-23",
+      "startDate": "2027-03-03",
+      "students": [
+        "Bùi Lê Như Thảo",
+        "Lê Nguyễn Thảo My"
+      ],
       "student1": "Bùi Lê Như Thảo",
       "student2": "Lê Nguyễn Thảo My"
     },
     {
-      "startDate": "2027-02-25",
+      "startDate": "2027-03-05",
+      "students": [
+        "Trương Gia Nghi",
+        "Nguyễn Trần Nhân"
+      ],
       "student1": "Trương Gia Nghi",
       "student2": "Nguyễn Trần Nhân"
     },
     {
-      "startDate": "2027-03-01",
+      "startDate": "2027-03-08",
+      "students": [
+        "Trương Gia Phát",
+        "Lê Ngọc Tường Vy"
+      ],
       "student1": "Trương Gia Phát",
       "student2": "Lê Ngọc Tường Vy"
     },
     {
-      "startDate": "2027-03-03",
+      "startDate": "2027-03-09",
+      "students": [
+        "Nguyễn Ngọc Hà Vy",
+        "Võ Minh Trí"
+      ],
       "student1": "Nguyễn Ngọc Hà Vy",
       "student2": "Võ Minh Trí"
     },
     {
-      "startDate": "2027-03-05",
+      "startDate": "2027-03-11",
+      "students": [
+        "Lê Thủy Thiên Tú",
+        "Tất Tấn Vĩ"
+      ],
       "student1": "Lê Thủy Thiên Tú",
       "student2": "Tất Tấn Vĩ"
     },
     {
-      "startDate": "2027-03-08",
+      "startDate": "2027-03-15",
+      "students": [
+        "Lê Ngọc Tường Vy",
+        "Lê Thanh Quế Anh"
+      ],
       "student1": "Lê Ngọc Tường Vy",
       "student2": "Lê Thanh Quế Anh"
     },
     {
-      "startDate": "2027-03-09",
+      "startDate": "2027-03-17",
+      "students": [
+        "Nguyễn Ngọc Trâm Anh",
+        "Lưu Bảo Thy"
+      ],
       "student1": "Nguyễn Ngọc Trâm Anh",
       "student2": "Lưu Bảo Thy"
     },
     {
-      "startDate": "2027-03-11",
+      "startDate": "2027-03-19",
+      "students": [
+        "Võ Minh Trí",
+        "Lê Thủy Thiên Tú"
+      ],
       "student1": "Võ Minh Trí",
       "student2": "Lê Thủy Thiên Tú"
     },
     {
-      "startDate": "2027-03-15",
+      "startDate": "2027-03-22",
+      "students": [
+        "Tất Tấn Vĩ",
+        "Nguyễn Minh Khang"
+      ],
       "student1": "Tất Tấn Vĩ",
       "student2": "Nguyễn Minh Khang"
     },
     {
-      "startDate": "2027-03-17",
+      "startDate": "2027-03-23",
+      "students": [
+        "Trần Đăng Khoa",
+        "Nguyễn Ngọc Hà Vy"
+      ],
       "student1": "Trần Đăng Khoa",
       "student2": "Nguyễn Ngọc Hà Vy"
     },
     {
-      "startDate": "2027-03-19",
+      "startDate": "2027-03-25",
+      "students": [
+        "Trịnh Tuấn Vỹ",
+        "Nguyễn Thị Thảo Yến"
+      ],
       "student1": "Trịnh Tuấn Vỹ",
       "student2": "Nguyễn Thị Thảo Yến"
     },
     {
-      "startDate": "2027-03-22",
+      "startDate": "2027-03-29",
+      "students": [
+        "Lê Thanh Quế Anh",
+        "Nguyễn Tiểu Long"
+      ],
       "student1": "Lê Thanh Quế Anh",
       "student2": "Nguyễn Tiểu Long"
     },
     {
-      "startDate": "2027-03-23",
+      "startDate": "2027-03-31",
+      "students": [
+        "Nguyễn Khắc Hoàng Minh",
+        "Nguyễn Ngọc Đức"
+      ],
       "student1": "Nguyễn Khắc Hoàng Minh",
       "student2": "Nguyễn Ngọc Đức"
     },
     {
-      "startDate": "2027-03-25",
+      "startDate": "2027-04-02",
+      "students": [
+        "Lê Ngân Hạnh",
+        "Phạm Ngọc Hân"
+      ],
       "student1": "Lê Ngân Hạnh",
       "student2": "Phạm Ngọc Hân"
     },
     {
-      "startDate": "2027-03-29",
+      "startDate": "2027-04-05",
+      "students": [
+        "Tô Thuận Hưng",
+        "Đoàn Nhật Quang"
+      ],
       "student1": "Tô Thuận Hưng",
       "student2": "Đoàn Nhật Quang"
     },
     {
-      "startDate": "2027-03-31",
+      "startDate": "2027-04-06",
+      "students": [
+        "Nguyễn Minh Quân",
+        "Nguyễn Ngọc Trâm Anh"
+      ],
       "student1": "Nguyễn Minh Quân",
       "student2": "Nguyễn Ngọc Trâm Anh"
     },
     {
-      "startDate": "2027-04-02",
+      "startDate": "2027-04-08",
+      "students": [
+        "Vũ Hoàng Gia Cát",
+        "Nguyễn Hoàng Đạt"
+      ],
       "student1": "Vũ Hoàng Gia Cát",
       "student2": "Nguyễn Hoàng Đạt"
     },
     {
-      "startDate": "2027-04-05",
+      "startDate": "2027-04-12",
+      "students": [
+        "Nguyễn Ngọc Đức",
+        "Nguyễn Trịnh Thiên"
+      ],
       "student1": "Nguyễn Ngọc Đức",
       "student2": "Nguyễn Trịnh Thiên"
     },
     {
-      "startDate": "2027-04-06",
+      "startDate": "2027-04-14",
+      "students": [
+        "Lâm Hoàng Gia Thuận",
+        "Nguyễn Trần Nhân"
+      ],
       "student1": "Lâm Hoàng Gia Thuận",
       "student2": "Nguyễn Trần Nhân"
     },
     {
-      "startDate": "2027-04-08",
+      "startDate": "2027-04-16",
+      "students": [
+        "Trương Gia Phát",
+        "Ngô Gia Phú"
+      ],
       "student1": "Trương Gia Phát",
       "student2": "Ngô Gia Phú"
     },
     {
-      "startDate": "2027-04-12",
+      "startDate": "2027-04-19",
+      "students": [
+        "Cao Minh Phúc",
+        "Trịnh Tuấn Vỹ"
+      ],
       "student1": "Cao Minh Phúc",
       "student2": "Trịnh Tuấn Vỹ"
     },
     {
-      "startDate": "2027-04-14",
+      "startDate": "2027-04-20",
+      "students": [
+        "Nguyễn Thị Thảo Yến",
+        "Phạm Ngọc Hân"
+      ],
       "student1": "Nguyễn Thị Thảo Yến",
       "student2": "Phạm Ngọc Hân"
     },
     {
-      "startDate": "2027-04-16",
+      "startDate": "2027-04-22",
+      "students": [
+        "Tô Thuận Hưng",
+        "Nguyễn Minh Khang"
+      ],
       "student1": "Tô Thuận Hưng",
       "student2": "Nguyễn Minh Khang"
     },
     {
-      "startDate": "2027-04-19",
+      "startDate": "2027-04-26",
+      "students": [
+        "Trần Đăng Khoa",
+        "Vũ Hoàng Gia Cát"
+      ],
       "student1": "Trần Đăng Khoa",
       "student2": "Vũ Hoàng Gia Cát"
     },
     {
-      "startDate": "2027-04-20",
+      "startDate": "2027-04-28",
+      "students": [
+        "Nguyễn Hoàng Đạt",
+        "Lê Thủy Thiên Tú"
+      ],
       "student1": "Nguyễn Hoàng Đạt",
       "student2": "Lê Thủy Thiên Tú"
     },
     {
-      "startDate": "2027-04-22",
+      "startDate": "2027-04-30",
+      "students": [
+        "Tất Tấn Vĩ",
+        "Lê Ngọc Tường Vy"
+      ],
       "student1": "Tất Tấn Vĩ",
       "student2": "Lê Ngọc Tường Vy"
     },
     {
-      "startDate": "2027-04-26",
+      "startDate": "2027-05-03",
+      "students": [
+        "Nguyễn Ngọc Hà Vy",
+        "Văn Bùi Đăng Khôi"
+      ],
       "student1": "Nguyễn Ngọc Hà Vy",
       "student2": "Văn Bùi Đăng Khôi"
     },
     {
-      "startDate": "2027-04-28",
+      "startDate": "2027-05-04",
+      "students": [
+        "Nguyễn Hồng Mỹ Kim",
+        "Văn Bùi Đăng Khôi"
+      ],
       "student1": "Nguyễn Hồng Mỹ Kim",
       "student2": "Văn Bùi Đăng Khôi"
     },
     {
-      "startDate": "2027-04-30",
+      "startDate": "2027-05-06",
+      "students": [
+        "Nguyễn Hồng Mỹ Kim",
+        "Lê Nguyễn Thảo My"
+      ],
       "student1": "Nguyễn Hồng Mỹ Kim",
       "student2": "Lê Nguyễn Thảo My"
     },
     {
-      "startDate": "2027-05-03",
+      "startDate": "2027-05-10",
+      "students": [
+        "Trương Gia Nghi",
+        "Lê Nguyễn Thảo My"
+      ],
       "student1": "Trương Gia Nghi",
       "student2": "Lê Nguyễn Thảo My"
     },
     {
-      "startDate": "2027-05-04",
+      "startDate": "2027-05-12",
+      "students": [
+        "Trương Gia Nghi",
+        "Phạm Ngọc Hân"
+      ],
       "student1": "Trương Gia Nghi",
       "student2": "Phạm Ngọc Hân"
     },
     {
-      "startDate": "2027-05-06",
+      "startDate": "2027-05-14",
+      "students": [
+        "Tô Thuận Hưng",
+        "Nguyễn Minh Khang"
+      ],
       "student1": "Tô Thuận Hưng",
       "student2": "Nguyễn Minh Khang"
     },
     {
-      "startDate": "2027-05-10",
+      "startDate": "2027-05-17",
+      "students": [
+        "Trần Đăng Khoa",
+        "Vũ Thái Tâm"
+      ],
       "student1": "Trần Đăng Khoa",
       "student2": "Vũ Thái Tâm"
     },
     {
-      "startDate": "2027-05-12",
+      "startDate": "2027-05-18",
+      "students": [
+        "Bùi Lê Như Thảo",
+        "Nguyễn Trần Nhân"
+      ],
       "student1": "Bùi Lê Như Thảo",
       "student2": "Nguyễn Trần Nhân"
     },
     {
-      "startDate": "2027-05-14",
+      "startDate": "2027-05-20",
+      "students": [
+        "Trương Gia Phát",
+        "Ngô Gia Phú"
+      ],
       "student1": "Trương Gia Phát",
       "student2": "Ngô Gia Phú"
     },
     {
-      "startDate": "2027-05-17",
+      "startDate": "2027-05-24",
+      "students": [
+        "Cao Minh Phúc",
+        "Lưu Bảo Thy"
+      ],
       "student1": "Cao Minh Phúc",
       "student2": "Lưu Bảo Thy"
     },
     {
-      "startDate": "2027-05-18",
+      "startDate": "2027-05-26",
+      "students": [
+        "Võ Minh Trí",
+        "Ngô Gia Phú"
+      ],
       "student1": "Võ Minh Trí",
       "student2": "Ngô Gia Phú"
     },
     {
-      "startDate": "2027-05-20",
+      "startDate": "2027-05-28",
+      "students": [
+        "Cao Minh Phúc",
+        "Đoàn Nhật Quang"
+      ],
       "student1": "Cao Minh Phúc",
       "student2": "Đoàn Nhật Quang"
     },
     {
-      "startDate": "2027-05-24",
+      "startDate": "2027-05-31",
+      "students": [
+        "Nguyễn Minh Quân",
+        "Lê Thanh Quế Anh"
+      ],
       "student1": "Nguyễn Minh Quân",
       "student2": "Lê Thanh Quế Anh"
-    },
-    {
-      "startDate": "2027-05-26",
-      "student1": "Nguyễn Ngọc Trâm Anh",
-      "student2": "Đoàn Nhật Quang"
-    },
-    {
-      "startDate": "2027-05-28",
-      "student1": "Nguyễn Minh Quân",
-      "student2": "Vũ Thái Tâm"
-    },
-    {
-      "startDate": "2027-05-31",
-      "student1": "Bùi Lê Như Thảo",
-      "student2": "Nguyễn Trịnh Thiên"
     }
   ],
   "priorityQueue": [
@@ -843,5 +1114,12 @@
     "Nguyễn Ngọc Bảo Nhi",
     "Lê Ngân Hạnh"
   ],
-  "baseDone": 24
+  "baseDone": 24,
+  "dutyCount": 2,
+  "flagDuty": {
+    "count": 2,
+    "startStt": 1,
+    "skipBcs": false,
+    "manuals": []
+  }
 }
